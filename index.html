@@ -1,58 +1,137 @@
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpecMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="./media/pc-torre.png">
-    <link rel="preload" as="font">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpecMatch — qual placa e processador rodam seu jogo</title>
+  <meta name="description" content="Escolha o jogo, a resolução, a qualidade e o FPS que você quer. O SpecMatch mostra as placas de vídeo e processadores que entregam isso, com base em benchmarks reais.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Lato-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
-    <div id="search-container">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
 
-      <label for="game-search">Jogo</label>
-        <input type="text" id="game-search" placeholder="Digite o nome do jogo" 
-          onkeyup="filterGames(this.value)" onfocus="showGameList()" onblur="hideGameList()">
-        <div id="lista-jogos"></div>
-      
-        <label for="resolution-search">Resolução</label>
-        <select id="resolution-search" onchange="updateResolution()">
-          <option value="">Selecione a resolução</option>
-          <option value="720p">720p HD</option>
-          <option value="1080p">1080p Full HD</option>
-          <option value="1440p">1440p (2K)</option>
-          <option value="2160p">2160p (4K)</option>
-        </select>
-
-        <label for="graphic-quality-search">Qualidade Gráfica</label>
-        <select id="graphic-quality-search" onchange="updateGraphicQuality()">
-          <option value="">Selecione a qualidade gráfica</option>
-          <option value="Low">Baixa</option>
-          <option value="Medium">Média</option>
-          <option value="High">Alta</option>
-          <option value="Ultra">Ultra</option>
-        </select>
-
-        <label for="frame-rate-search">Taxa de Frames</label>
-        <select id="frame-rate-search" onchange="updateFrameRate()">
-          <option value="">Selecione a taxa de frames</option>
-          <option value="30">30 FPS</option>
-          <option value="60">60 FPS</option>
-          <option value="120">120 FPS</option>
-          <option value="144">144 FPS</option>
-          <option value="240">240 FPS</option>
-        </select>
-      
-        <button id="search-button" onclick="performSearch()">Pesquisar</button>
-
-        <div id="combinations-container"></div>
-
-      </div>
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="./" aria-label="SpecMatch, início">
+        <img src="assets/img/icon.svg" alt="" width="32" height="32">
+        <span>Spec<b>Match</b></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Modo">
+        <button role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true">Quero jogar</button>
+        <button role="tab" id="tab-pc" aria-controls="panel-pc" aria-selected="false">Meu PC</button>
+      </nav>
     </div>
+  </header>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-    <script src="./scripts/main.js"></script>
+  <main id="main" class="wrap">
+    <!-- ============================================== QUERO JOGAR -->
+    <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" class="layout">
+      <form class="controls card" id="play-form" autocomplete="off" onsubmit="return false">
+        <h1 class="controls__title">O que você quer jogar?</h1>
+
+        <div class="field">
+          <label for="game-input">Jogo</label>
+          <div class="combo" data-combo="game">
+            <input id="game-input" type="text" role="combobox" aria-expanded="false" aria-controls="game-list" aria-autocomplete="list" placeholder="Busque: CS2, Cyberpunk, GTA…">
+            <ul id="game-list" role="listbox" class="combo__list" hidden></ul>
+          </div>
+          <div class="quick" id="quick-games" aria-label="Jogos populares"></div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Resolução</legend>
+          <div class="seg" id="play-res"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Qualidade gráfica</legend>
+          <div class="seg" id="play-q"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>FPS desejado</legend>
+          <div class="seg seg--wrap" id="play-fps"></div>
+          <label class="inline">
+            <span>ou digite</span>
+            <input id="fps-custom" type="number" min="20" max="600" step="1" inputmode="numeric" placeholder="ex.: 90">
+          </label>
+        </fieldset>
+
+        <details class="field filters">
+          <summary>Filtros</summary>
+          <div class="filters__body">
+            <span class="filters__label">Marcas</span>
+            <div class="checks" id="brand-filters">
+              <label><input type="checkbox" value="NVIDIA" checked> NVIDIA</label>
+              <label><input type="checkbox" value="AMD" checked> AMD</label>
+              <label><input type="checkbox" value="Intel" checked> Intel</label>
+            </div>
+            <label class="switch"><input type="checkbox" id="include-old"> Incluir modelos antigos (anteriores a 2020)</label>
+          </div>
+        </details>
+      </form>
+
+      <div class="results" id="play-results" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================================== MEU PC -->
+    <section id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" class="layout" hidden>
+      <form class="controls card" id="pc-form" autocomplete="off" onsubmit="return false">
+        <h1 class="controls__title">Como meu PC roda os jogos?</h1>
+
+        <div class="field">
+          <label for="gpu-input">Placa de vídeo</label>
+          <div class="combo" data-combo="gpu">
+            <input id="gpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu-list" aria-autocomplete="list" placeholder="Ex.: RTX 3060, RX 6600…">
+            <ul id="gpu-list" role="listbox" class="combo__list" hidden></ul>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cpu-input">Processador</label>
+          <div class="combo" data-combo="cpu">
+            <input id="cpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu-list" aria-autocomplete="list" placeholder="Ex.: Ryzen 5 5600, i5-12400F…">
+            <ul id="cpu-list" role="listbox" class="combo__list" hidden></ul>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Resolução</legend>
+          <div class="seg" id="pc-res"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Qualidade gráfica</legend>
+          <div class="seg" id="pc-q"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Considerar bom a partir de</legend>
+          <div class="seg seg--wrap" id="pc-fps"></div>
+        </fieldset>
+      </form>
+
+      <div class="results" id="pc-results" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================================== METODOLOGIA -->
+    <section class="method card" id="metodo">
+      <details>
+        <summary><h2>Como o SpecMatch calcula</h2></summary>
+        <div class="method__body" id="method-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>SpecMatch · por <a href="https://danielmello.tech">Daniel Mello</a> · <a href="https://github.com/DanielMelloo/SpecMatch">código no GitHub</a> · GPLv2</p>
+    <p class="muted">Estimativas para o jogo sem upscaling (DLSS/FSR) e sem geração de quadros. Cenas, patches e drivers mudam o resultado real.</p>
+  </footer>
+
+  <noscript><p class="wrap">O SpecMatch precisa de JavaScript ativado.</p></noscript>
 </body>
 </html>
-

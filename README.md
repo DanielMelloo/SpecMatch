@@ -1,65 +1,110 @@
+# SpecMatch
 
-# SpecMatch - PSR
+![Site](https://img.shields.io/website?down_color=important&down_message=offline&style=for-the-badge&up_color=lime&up_message=online&url=https%3A%2F%2Fdanielmelloo.github.io%2FSpecMatch%2F)
+![Testes](https://img.shields.io/github/actions/workflow/status/DanielMelloo/SpecMatch/ci.yml?label=testes&style=for-the-badge)
 
-![GitHub repo size](https://img.shields.io/github/repo-size/DanielMelloo/SpecMatch?style=for-the-badge)
-![GitHub Site](https://img.shields.io/website?down_color=important&down_message=offline&style=for-the-badge&up_color=lime&up_message=Online&url=https%3A%2F%2Fdanielmelloo.github.io%2FSpecMatch%2F)
-![GitHub forks](https://img.shields.io/github/forks/DanielMelloo/SpecMatch?style=for-the-badge)
-![Bitbucket open issues](https://img.shields.io/bitbucket/issues-raw/DanielMelloo/SpecMatch?style=for-the-badge)
-![Bitbucket open pull requests](https://img.shields.io/bitbucket/pr-raw/DanielMelloo/SpecMatch?style=for-the-badge)
+**Qual placa de vídeo e processador rodam o seu jogo no FPS que você quer?**
 
-O SpecMatch é uma ferramenta interativa que recomenda as melhores combinações de hardware com base nos requisitos de jogos específicos. Ele utiliza um algoritmo avançado para encontrar a melhor configuração para a sua experiência de jogo.
+Escolha o jogo, a resolução, a qualidade gráfica e a meta de FPS. O SpecMatch mostra:
 
+- três combinações prontas: **Mínimo**, **Equilibrado** e **Com folga**;
+- todas as placas de vídeo e processadores que chegam lá, do mais fraco ao mais forte;
+- no modo **Meu PC**: quanto o seu computador roda em cada jogo e quem segura o desempenho, a placa ou o processador.
 
-## Descrição
+👉 **[danielmelloo.github.io/SpecMatch](https://danielmelloo.github.io/SpecMatch/)**
 
-O SpecMatch utiliza um algoritmo de satisfação de restrições para identificar as melhores combinações de CPU e GPU que atendem aos requisitos de desempenho desejados para jogos. Este projeto é ideal para jogadores e entusiastas de PC que buscam otimizar suas configurações de hardware.
+Os links podem ser compartilhados: a URL guarda o jogo, a resolução, a qualidade e o FPS escolhidos.
 
-## Como Utilizar
+## Como o cálculo funciona
 
-O SpecMatch é fácil e intuitivo de usar:
+```
+fps = mínimo(limite da placa de vídeo, limite do processador, trava do jogo)
+```
 
-1. Acesse o [SpecMatch](https://danielmelloo.github.io/SpecMatch/) no seu navegador.
-2. Escolha o jogo e as especificações de desempenho que deseja.
-3. Receba instantaneamente recomendações para as melhores combinações de CPU e GPU que atendem às suas necessidades.
+- **Limite da placa**: o Tom's Hardware mede a média de FPS de cada placa numa suíte de jogos atuais. Para cada jogo do SpecMatch há medições reais em uma ou mais placas, principalmente do Notebookcheck. A comparação entre as duas diz quanto aquele jogo é mais leve ou mais pesado que a média, e quanto ele ganha ao baixar a qualidade.
+- **Limite do processador**: índice de jogos do Tom's Hardware (Ryzen 7 9850X3D = 100) aplicado ao teto de FPS de cada jogo.
 
-Experimente agora e otimize sua experiência de jogo!
+Os testes automáticos medem a precisão do modelo a cada commit:
 
-## Tecnologias Utilizadas
+| Teste | Erro médio |
+| --- | --- |
+| Reproduzir as medições usadas | ~5% |
+| Prever uma placa sem usar a medição dela (validação cruzada) | ~11% |
 
-- HTML5
-- CSS3
-- JavaScript
-- Bibliotecas de leitura e manipulação de dados Excel (XLSX)
+Os valores consideram o jogo **sem DLSS/FSR, sem geração de quadros e sem ray tracing**.
 
+## Estrutura
 
-## Estrutura do Projeto
+```
+index.html              página (sem etapa de build)
+assets/css/style.css    estilos, tema claro e escuro automático
+assets/js/engine.js     motor de cálculo (funções puras, roda no navegador e no Node)
+assets/js/app.js        interface
+data/gpus.json          79 placas de vídeo (gerado)
+data/cpus.json          76 processadores (gerado)
+data/games.json         jogos e suas medições (editado à mão)
+tools/build_hardware.py gera gpus.json e cpus.json a partir das tabelas do Tom's Hardware
+tests/engine.test.mjs   testes de consistência e de precisão
+.github/workflows/      roda os testes a cada push
+```
 
-O SpecMatch é composto por uma interface de usuário amigável, folhas de estilo elegantes e scripts eficientes que trabalham juntos para fornecer resultados precisos e rápidos:
+## Publicação
 
-- `index.html`: O coração da aplicação, onde os usuários interagem com a ferramenta.
-- `styles/`: Contém a estilização CSS que torna a interface visualmente atraente.
-- `scripts/`: Scripts JavaScript que potencializam o algoritmo de satisfação de restrições.
-- `data/`: Bases de dados estruturadas que contêm informações detalhadas sobre o hardware.
-- `fonts/`: Fontes customizadas que melhoram a legibilidade e o design geral.
+O site é estático e o GitHub Pages publica direto da branch `main`. Basta dar commit: em um ou dois minutos o site atualiza sozinho. Não tem build, nem dependência para instalar.
+
+A cada push, o GitHub Actions roda os testes. Se um dado quebrar o modelo, o commit aparece com um ❌ no GitHub.
+
+## Rodar no computador
+
+Os dados são carregados com `fetch`, então é preciso um servidor local (abrir o `index.html` direto não funciona):
+
+```bash
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+Testes (Node 20 ou mais novo):
+
+```bash
+node --test tests/*.test.mjs
+```
+
+## Como adicionar um jogo
+
+Abra `data/games.json` e acrescente um item como este:
+
+```json
+{
+  "id": "meu-jogo", "name": "Meu Jogo", "aliases": ["mj"], "year": 2025, "genre": "Ação", "esports": false,
+  "cpuCap": 200, "confidence": "média", "src": ["nbc-4070"],
+  "refs": [
+    { "gpu": "rtx-4070", "fps": [150, 120, 100, 80, 60, 35] }
+  ]
+}
+```
+
+- `refs[].fps`: FPS medido em `[baixa, média, alta, ultra]` em 1080p, depois `ultra 1440p` e `ultra 4K`. Use `null` quando não houver medição. Quanto mais placas, melhor a precisão.
+- `refs[].gpu`: o `id` da placa em `data/gpus.json`.
+- `cpuCap`: FPS máximo do jogo com o processador mais rápido. Sem uma medição direta, use cerca de 1,2× o maior valor de "baixa" medido.
+- `fpsCap` (opcional): trava de FPS do próprio jogo.
+- `confidence`: `alta` (3 ou mais placas, ou 2 gerações diferentes), `média` ou `baixa`.
+
+Rode os testes antes do commit.
+
+## Como adicionar placas ou processadores
+
+Edite as tabelas em `tools/build_hardware.py` e rode `python3 tools/build_hardware.py`. Faça commit do script e dos JSON gerados juntos.
+
+## Fontes
+
+- [Tom's Hardware — GPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)
+- [Tom's Hardware — CPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html)
+- [Notebookcheck](https://www.notebookcheck.net/) — medições por jogo; os links de cada página estão em `data/games.json`
 
 ## Autor
 
-- **Daniel Mello**
-  - Portfólio: [danielmello.tech](https://danielmello.tech)
-  - GitHub: [@DanielMelloo](https://github.com/DanielMelloo)
-
-## Feedback
-
-Se você tiver algum feedback ou precisar de suporte, fique à vontade para entrar em contato através do email: danielmello.dev@gmail.com
-
+**Daniel Mello** — [danielmello.tech](https://danielmello.tech) · [@DanielMelloo](https://github.com/DanielMelloo) · danielmello.dev@gmail.com
 
 ## Licença
 
-Este projeto é distribuído sob a Licença Pública Geral GNU versão 2 (GPLv2). Para mais informações, consulte o arquivo de licença no repositório.
-
----
-
-Agradecemos seu interesse no SpecMatch. Esperamos que você encontre a combinação perfeita de hardware para levar seu jogo ao próximo nível!
-
-
-[⬆ Voltar ao topo](#)<br>
+GNU GPL v2. Veja [LICENSE](LICENSE). A fonte Lato é distribuída sob a SIL Open Font License (`assets/fonts/OFL.txt`).

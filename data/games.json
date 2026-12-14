@@ -1,0 +1,192 @@
+{
+ "_sobre": "Medições reais de fps por jogo. Cada 'ref' é uma placa testada: [baixo, médio, alto, ultra] em 1080p, depois ultra em 1440p e ultra em 4K (null = não medido). O SpecMatch compara essas medições com a média da suíte do Tom's Hardware para saber o quanto cada jogo é mais leve ou mais pesado que a média.",
+ "_fontes": {
+  "nbc-4070": {"nome": "Notebookcheck — GeForce RTX 4070 (desktop), jogos testados", "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4070-Desktop-GPU-Benchmarks-and-Specs.742254.0.html"},
+  "nbc-5070": {"nome": "Notebookcheck — GeForce RTX 5070 (desktop), jogos testados", "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5070-Benchmarks-and-Specs.935682.0.html"},
+  "nbc-cs2": {"nome": "Notebookcheck — Counter-Strike 2 laptop and desktop benchmarks", "url": "https://www.notebookcheck.net/Counter-Strike-2-in-review-laptop-and-desktop-benchmarks.767018.0.html"},
+  "nbc-arc": {"nome": "Notebookcheck — ARC Raiders review", "url": "https://www.notebookcheck.net/ARC-Raiders-review-A-contender-for-game-of-the-year.1156011.0.html"},
+  "nbc-9060xt": {"nome": "Notebookcheck — Radeon RX 9060 XT review", "url": "https://www.notebookcheck.net/AMD-Radeon-RX-9060-XT-Review-Powerful-desktop-GPU-with-16-GB-VRAM-in-a-price-performance-check.1056111.0.html"},
+  "nbc-b580": {"nome": "Notebookcheck — Intel Arc B580, jogos testados", "url": "https://www.notebookcheck.net/Intel-Arc-B580-Benchmarks-and-Specs.954008.0.html"},
+  "nbc-rdr2": {"nome": "Notebookcheck — Red Dead Redemption 2 notebook and PC benchmarks", "url": "https://www.notebookcheck.net/Red-Dead-Redemption-2-Notebook-and-PC-Benchmarks.446993.0.html"},
+  "betterfps-fn": {"nome": "betterfps.com — Fortnite, medições publicadas (TechSpot, ProSettings)", "url": "https://betterfps.com/benchmarks/fortnite"}
+ },
+ "games": [
+  {"id": "counter-strike-2", "name": "Counter-Strike 2", "aliases": ["cs2", "cs", "counter strike", "csgo"], "year": 2023, "genre": "Tiro competitivo", "esports": true,
+   "cpuCap": 520, "confidence": "alta", "src": ["nbc-cs2"],
+   "refs": [
+    {"gpu": "rtx-4080-super", "fps": [351, 344, 341, 336, 274, 152.4]},
+    {"gpu": "rtx-3070-ti", "fps": [350, 337, 292, 240, 159.5, 94.2]},
+    {"gpu": "rtx-3060-ti", "fps": [344, 330, 267, 180.7, 145.5, 72.8]},
+    {"gpu": "rx-7600", "fps": [348, 336, 219, 138, 89.6, 44.1]},
+    {"gpu": "rx-6600", "fps": [345, 303, 168.2, 123.1, 84.9, 39.6]},
+    {"gpu": "rtx-2060-super", "fps": [320, 285, 202, 148.8, 99.2, 46.2]},
+    {"gpu": "gtx-1660-super", "fps": [285, 243, 136.1, 102.5, 67.2, 32.8]}
+   ]},
+  {"id": "fortnite", "name": "Fortnite", "aliases": ["fort"], "year": 2017, "genre": "Battle royale", "esports": true,
+   "cpuCap": 420, "confidence": "baixa", "src": ["betterfps-fn"],
+   "note": "Só há medições recentes no preset Épico (sem Lumen/RT). Os outros presets usam a variação típica do jogo.",
+   "quality": {"low": 2.6, "medium": 1.8, "high": 1.35},
+   "refs": [
+    {"gpu": "rtx-4060", "fps": [null, null, null, 108, null, null]},
+    {"gpu": "rtx-5060-ti-16gb", "fps": [null, null, null, 150, null, null]}
+   ]},
+  {"id": "arc-raiders", "name": "ARC Raiders", "aliases": ["arc"], "year": 2025, "genre": "Tiro de extração", "esports": false,
+   "cpuCap": 430, "confidence": "alta", "src": ["nbc-arc"],
+   "refs": [
+    {"gpu": "rtx-4090", "fps": [403, 297, 247, 163.9, 131.8, 82.1]},
+    {"gpu": "rtx-5070-ti", "fps": [354, 255, 207, 139.9, 102.9, 62.2]},
+    {"gpu": "rx-9070", "fps": [354, 239, 181.1, 112.4, 83.7, 47.5]},
+    {"gpu": "rtx-5060-ti-16gb", "fps": [260, 171.2, 134.4, 88.5, 63.9, 35.9]},
+    {"gpu": "rtx-3060-ti", "fps": [213, 133.7, 105, 65.1, 47.6, 26.4]},
+    {"gpu": "rtx-4060", "fps": [210, 120.3, 92.4, 62.5, 42.5, 23]},
+    {"gpu": "arc-b580", "fps": [193.1, 106.1, 82.1, 54.2, 39.4, 22.3]}
+   ]},
+  {"id": "battlefield-6", "name": "Battlefield 6", "aliases": ["bf6", "battlefield"], "year": 2025, "genre": "Tiro", "esports": false,
+   "cpuCap": 300, "confidence": "média", "src": ["nbc-9060xt", "nbc-b580"],
+   "refs": [
+    {"gpu": "rx-9060-xt-16gb", "fps": [169.2, 155.3, 129.5, 86.1, 61.6, 34.5]},
+    {"gpu": "arc-b580", "fps": [113.1, 103.1, null, null, null, null]}
+   ]},
+  {"id": "call-of-duty-black-ops-6", "name": "Call of Duty: Black Ops 6 / Warzone", "aliases": ["cod", "warzone", "bo6", "black ops"], "year": 2024, "genre": "Tiro", "esports": false,
+   "cpuCap": 265, "confidence": "média", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [216, 203, 144, 133, 99, 60]},
+    {"gpu": "rtx-5070", "fps": [220, 209, 147, 139, 103, 64]}
+   ]},
+  {"id": "the-finals", "name": "The Finals", "aliases": ["finals"], "year": 2023, "genre": "Tiro", "esports": true,
+   "cpuCap": 480, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [397, 306, 274, 210, 135.8, 63.7]}]},
+  {"id": "dota-2", "name": "Dota 2", "aliases": ["dota"], "year": 2013, "genre": "MOBA", "esports": true,
+   "cpuCap": 400, "confidence": "média", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [315, 288, 273, 257, null, 209]},
+    {"gpu": "rtx-5070", "fps": [360, 326, 312, 289, null, 222]}
+   ]},
+  {"id": "helldivers-2", "name": "Helldivers 2", "aliases": ["helldivers"], "year": 2024, "genre": "Tiro cooperativo", "esports": false,
+   "cpuCap": 295, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [246, 188.1, 169.2, 166.1, 119.4, 64.7]}]},
+  {"id": "gta-v", "name": "GTA V (versão Legacy)", "aliases": ["gta", "gta 5", "grand theft auto"], "year": 2015, "genre": "Mundo aberto", "esports": false,
+   "cpuCap": 260, "fpsCap": 187.5, "confidence": "média", "src": ["nbc-4070"],
+   "note": "A versão Legacy do GTA V trava em 187,5 fps por limite do próprio motor do jogo.",
+   "refs": [{"gpu": "rtx-4070", "fps": [188, 188, 187, 161, 137, null]}]},
+  {"id": "red-dead-redemption-2", "name": "Red Dead Redemption 2", "aliases": ["rdr2", "red dead"], "year": 2019, "genre": "Mundo aberto", "esports": false,
+   "cpuCap": 200, "confidence": "média", "src": ["nbc-rdr2"],
+   "note": "Medições feitas em placas de 2019–2020; o 'ultra' aqui é o máximo do jogo, bem mais pesado que o 'alto'.",
+   "refs": [
+    {"gpu": "rtx-2060-super", "fps": [null, 106, 72, 46.5, 37.6, 24.1]},
+    {"gpu": "rx-5700", "fps": [null, 109, 72, 46.2, 37.1, 24]},
+    {"gpu": "gtx-1660-super", "fps": [null, 77, 53.6, 33.2, 26.7, null]}
+   ]},
+  {"id": "cyberpunk-2077", "name": "Cyberpunk 2077", "aliases": ["cyberpunk", "cp2077"], "year": 2020, "genre": "RPG de ação", "esports": false,
+   "cpuCap": 300, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "note": "Sem ray tracing e sem DLSS/FSR.",
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [237, 182.1, 150.4, 126.6, 72.5, 28.2]},
+    {"gpu": "rtx-5070", "fps": [262, 219, 187.6, 170.3, 111.8, 49.2]}
+   ]},
+  {"id": "black-myth-wukong", "name": "Black Myth: Wukong", "aliases": ["wukong", "black myth"], "year": 2024, "genre": "Ação", "esports": false,
+   "cpuCap": 200, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "note": "'Ultra' corresponde ao preset Cinemático do jogo, sem upscaling.",
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [136, 103, 79, 45, 34, 19]},
+    {"gpu": "rtx-5070", "fps": [166, 123, 96, 56, 42, 25]}
+   ]},
+  {"id": "alan-wake-2", "name": "Alan Wake 2", "aliases": ["alan wake"], "year": 2023, "genre": "Terror", "esports": false,
+   "cpuCap": 200, "confidence": "média", "src": ["nbc-5070"],
+   "refs": [{"gpu": "rtx-5070", "fps": [127.1, 120.9, 112.7, null, 77.7, 40]}]},
+  {"id": "stalker-2", "name": "S.T.A.L.K.E.R. 2", "aliases": ["stalker"], "year": 2024, "genre": "Tiro / sobrevivência", "esports": false,
+   "cpuCap": 160, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [118.8, 103.1, 86.4, 72.7, 53.7, 32]},
+    {"gpu": "rtx-5070", "fps": [132.9, 115.3, 97.4, 79.7, 61.3, 35.7]}
+   ]},
+  {"id": "assassins-creed-shadows", "name": "Assassin's Creed Shadows", "aliases": ["ac shadows", "assassins creed"], "year": 2025, "genre": "Ação / mundo aberto", "esports": false,
+   "cpuCap": 135, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [102, 91, 76, 55, 46, 32]},
+    {"gpu": "rtx-5070", "fps": [111, 100, 87, 66, 53, 37]}
+   ]},
+  {"id": "monster-hunter-wilds", "name": "Monster Hunter Wilds", "aliases": ["mh wilds", "monster hunter"], "year": 2025, "genre": "Ação", "esports": false,
+   "cpuCap": 145, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [111.8, 94.2, null, 74.4, 57.2, 33.8]},
+    {"gpu": "rtx-5070", "fps": [120.4, 102.1, null, 81.9, 64.1, null]}
+   ]},
+  {"id": "kingdom-come-deliverance-2", "name": "Kingdom Come: Deliverance II", "aliases": ["kcd2", "kingdom come"], "year": 2025, "genre": "RPG", "esports": false,
+   "cpuCap": 320, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [210, 160.3, 130.9, 94.1, 68.3, 37.2]},
+    {"gpu": "rtx-5070", "fps": [269, 208, 167.6, 116.7, 85.2, 48]}
+   ]},
+  {"id": "indiana-jones", "name": "Indiana Jones e o Grande Círculo", "aliases": ["indiana jones", "great circle"], "year": 2024, "genre": "Aventura", "esports": false,
+   "cpuCap": 240, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [171.4, null, 127.2, 113.7, 87.5, 51.4]},
+    {"gpu": "rtx-5070", "fps": [196.9, null, 147.2, 130.8, 103.6, 53.8]}
+   ]},
+  {"id": "doom-the-dark-ages", "name": "Doom: The Dark Ages", "aliases": ["doom"], "year": 2025, "genre": "Tiro", "esports": false,
+   "cpuCap": 200, "confidence": "média", "src": ["nbc-5070"],
+   "refs": [{"gpu": "rtx-5070", "fps": [125.5, 109.5, 102.5, 99.3, 70.3, 38.6]}]},
+  {"id": "oblivion-remastered", "name": "The Elder Scrolls IV: Oblivion Remastered", "aliases": ["oblivion", "elder scrolls"], "year": 2025, "genre": "RPG", "esports": false,
+   "cpuCap": 245, "confidence": "média", "src": ["nbc-5070"],
+   "refs": [{"gpu": "rtx-5070", "fps": [205, 158.1, 103.7, 52.2, 37.7, 22.2]}]},
+  {"id": "god-of-war-ragnarok", "name": "God of War Ragnarök", "aliases": ["gow", "god of war"], "year": 2024, "genre": "Ação", "esports": false,
+   "cpuCap": 310, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [240, 200, 179.4, 166.3, 123, 67.4]},
+    {"gpu": "rtx-5070", "fps": [261, 221, 199.4, 186.7, 141.1, 81.5]}
+   ]},
+  {"id": "ghost-of-tsushima", "name": "Ghost of Tsushima", "aliases": ["ghost", "tsushima"], "year": 2024, "genre": "Ação / mundo aberto", "esports": false,
+   "cpuCap": 205, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [170.7, 143, 129.9, 102, 76.6, 47.2]}]},
+  {"id": "horizon-forbidden-west", "name": "Horizon Forbidden West", "aliases": ["horizon"], "year": 2024, "genre": "Ação / mundo aberto", "esports": false,
+   "cpuCap": 230, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [190.6, 164.8, 120.9, 108.4, 81.3, 49.5]}]},
+  {"id": "baldurs-gate-3", "name": "Baldur's Gate 3", "aliases": ["bg3", "baldurs gate"], "year": 2023, "genre": "RPG", "esports": false,
+   "cpuCap": 200, "confidence": "média", "src": ["nbc-4070"],
+   "note": "No Ato 3 (cidade), o jogo pesa bem mais no processador.",
+   "refs": [{"gpu": "rtx-4070", "fps": [233, 185.8, 161.1, 157.8, 112.4, 59.3]}]},
+  {"id": "hogwarts-legacy", "name": "Hogwarts Legacy", "aliases": ["hogwarts", "harry potter"], "year": 2023, "genre": "RPG", "esports": false,
+   "cpuCap": 225, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [188, 158, 131, 103, 77, 40]}]},
+  {"id": "the-witcher-3", "name": "The Witcher 3 (next-gen)", "aliases": ["witcher"], "year": 2022, "genre": "RPG", "esports": false,
+   "cpuCap": 315, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [263, 257, 184, 157, 108, 56]}]},
+  {"id": "starfield", "name": "Starfield", "aliases": [], "year": 2023, "genre": "RPG", "esports": false,
+   "cpuCap": 185, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [153.9, 120.7, 103.2, 100.5, 85.3, 59.4]}]},
+  {"id": "diablo-4", "name": "Diablo IV", "aliases": ["diablo"], "year": 2023, "genre": "RPG de ação", "esports": false,
+   "cpuCap": 475, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [397, 378, 338, 285, 192.7, 97.2]}]},
+  {"id": "the-last-of-us", "name": "The Last of Us Part I", "aliases": ["tlou", "last of us"], "year": 2023, "genre": "Ação / terror", "esports": false,
+   "cpuCap": 200, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [164.7, 138.7, 122.7, 108.8, 72.5, 35.2]}]},
+  {"id": "resident-evil-4", "name": "Resident Evil 4 (Remake)", "aliases": ["re4", "resident evil"], "year": 2023, "genre": "Terror", "esports": false,
+   "cpuCap": 290, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [240, 179, 164, 114, 87, 50]}]},
+  {"id": "spider-man-miles-morales", "name": "Marvel's Spider-Man: Miles Morales", "aliases": ["spider-man", "spiderman", "homem-aranha"], "year": 2022, "genre": "Ação", "esports": false,
+   "cpuCap": 255, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [211, 201, 182, 175, 133, 74]}]},
+  {"id": "space-marine-2", "name": "Warhammer 40K: Space Marine 2", "aliases": ["space marine"], "year": 2024, "genre": "Ação", "esports": false,
+   "cpuCap": 200, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [166, 148, 141.4, 128.5, 87.6, 45.4]},
+    {"gpu": "rtx-5070", "fps": [151.6, 142, 139.7, 139, 109.6, 58.4]}
+   ]},
+  {"id": "lies-of-p", "name": "Lies of P", "aliases": [], "year": 2023, "genre": "Ação / soulslike", "esports": false,
+   "cpuCap": 395, "confidence": "média", "src": ["nbc-4070"],
+   "refs": [{"gpu": "rtx-4070", "fps": [327, 285, 245, 218, 145.8, 72.1]}]},
+  {"id": "final-fantasy-xvi", "name": "Final Fantasy XVI", "aliases": ["ff16", "final fantasy"], "year": 2024, "genre": "RPG de ação", "esports": false,
+   "cpuCap": 165, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [118, 115.8, 100.9, 90.9, 62.4, 34.5]},
+    {"gpu": "rtx-5070", "fps": [138.1, 134.7, 116.5, 107.1, 74.4, 42.2]}
+   ]},
+  {"id": "avatar-frontiers-of-pandora", "name": "Avatar: Frontiers of Pandora", "aliases": ["avatar"], "year": 2023, "genre": "Ação / mundo aberto", "esports": false,
+   "cpuCap": 190, "confidence": "alta", "src": ["nbc-4070", "nbc-5070"],
+   "refs": [
+    {"gpu": "rtx-4070", "fps": [140, 129, 112, 87, 58, 29]},
+    {"gpu": "rtx-5070", "fps": [160, 147, 127, 96, 63, 32]}
+   ]}
+ ]
+}

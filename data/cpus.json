@@ -1,0 +1,815 @@
+{
+ "_sobre": "índice de desempenho em jogos (1080p, RTX 5090). Ryzen 7 9850X3D = 100. Gerado por tools/build_hardware.py",
+ "_conversao": {
+  "factorLegacy1": 0.795,
+  "factorLegacy2": 0.6292
+ },
+ "cpus": [
+  {
+   "id": "ryzen-7-9850x3d",
+   "name": "Ryzen 7 9850X3D",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2026,
+   "score": 100,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-9800x3d",
+   "name": "Ryzen 7 9800X3D",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2024,
+   "score": 97,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-9950x3d",
+   "name": "Ryzen 9 9950X3D",
+   "brand": "AMD",
+   "cores": "16/32",
+   "year": 2025,
+   "score": 95.7,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-9900x3d",
+   "name": "Ryzen 9 9900X3D",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2025,
+   "score": 86.9,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-7800x3d",
+   "name": "Ryzen 7 7800X3D",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2023,
+   "score": 85.6,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-7950x3d",
+   "name": "Ryzen 9 7950X3D",
+   "brand": "AMD",
+   "cores": "16/32",
+   "year": 2023,
+   "score": 83.9,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-7600x3d",
+   "name": "Ryzen 5 7600X3D",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2024,
+   "score": 80.6,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i9-14900k",
+   "name": "Core i9-14900K",
+   "brand": "Intel",
+   "cores": "24/32",
+   "year": 2023,
+   "score": 78.2,
+   "source": "toms-2026",
+   "aliases": [
+    "i9-14900KF"
+   ]
+  },
+  {
+   "id": "core-ultra-7-270k-plus",
+   "name": "Core Ultra 7 270K Plus",
+   "brand": "Intel",
+   "cores": "24/24",
+   "year": 2026,
+   "score": 77.5,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-7900x3d",
+   "name": "Ryzen 9 7900X3D",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2023,
+   "score": 77.1,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-9950x",
+   "name": "Ryzen 9 9950X",
+   "brand": "AMD",
+   "cores": "16/32",
+   "year": 2024,
+   "score": 76.9,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i9-13900k",
+   "name": "Core i9-13900K",
+   "brand": "Intel",
+   "cores": "24/32",
+   "year": 2022,
+   "score": 76.8,
+   "source": "toms-2026",
+   "aliases": [
+    "i9-13900KF"
+   ]
+  },
+  {
+   "id": "core-i7-14700k",
+   "name": "Core i7-14700K",
+   "brand": "Intel",
+   "cores": "20/28",
+   "year": 2023,
+   "score": 76.4,
+   "source": "toms-2026",
+   "aliases": [
+    "i7-14700KF"
+   ]
+  },
+  {
+   "id": "core-i7-13700k",
+   "name": "Core i7-13700K",
+   "brand": "Intel",
+   "cores": "16/24",
+   "year": 2022,
+   "score": 75.8,
+   "source": "toms-2026",
+   "aliases": [
+    "i7-13700KF"
+   ]
+  },
+  {
+   "id": "ryzen-7-5800x3d",
+   "name": "Ryzen 7 5800X3D",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2022,
+   "score": 75.1,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-9700x",
+   "name": "Ryzen 7 9700X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2024,
+   "score": 74.1,
+   "source": "estimado",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-9900x",
+   "name": "Ryzen 9 9900X",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2024,
+   "score": 73.9,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-ultra-5-250k-plus",
+   "name": "Core Ultra 5 250K Plus",
+   "brand": "Intel",
+   "cores": "18/18",
+   "year": 2026,
+   "score": 73.3,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-14600k",
+   "name": "Core i5-14600K",
+   "brand": "Intel",
+   "cores": "14/20",
+   "year": 2023,
+   "score": 72.8,
+   "source": "toms-2026",
+   "aliases": [
+    "i5-14600KF"
+   ]
+  },
+  {
+   "id": "ryzen-5-9600x",
+   "name": "Ryzen 5 9600X",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2024,
+   "score": 72.6,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i7-14700",
+   "name": "Core i7-14700",
+   "brand": "Intel",
+   "cores": "20/28",
+   "year": 2024,
+   "score": 72.6,
+   "source": "estimado",
+   "aliases": [
+    "i7-14700F"
+   ]
+  },
+  {
+   "id": "core-ultra-9-285k",
+   "name": "Core Ultra 9 285K",
+   "brand": "Intel",
+   "cores": "24/24",
+   "year": 2024,
+   "score": 71.8,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-9600",
+   "name": "Ryzen 5 9600",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2025,
+   "score": 71.1,
+   "source": "estimado",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-7950x",
+   "name": "Ryzen 9 7950X",
+   "brand": "AMD",
+   "cores": "16/32",
+   "year": 2022,
+   "score": 71.0,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-13600k",
+   "name": "Core i5-13600K",
+   "brand": "Intel",
+   "cores": "14/20",
+   "year": 2022,
+   "score": 70.9,
+   "source": "toms-2026",
+   "aliases": [
+    "i5-13600KF"
+   ]
+  },
+  {
+   "id": "ryzen-7-7700x",
+   "name": "Ryzen 7 7700X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2022,
+   "score": 70.6,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-5700x3d",
+   "name": "Ryzen 7 5700X3D",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2024,
+   "score": 70.6,
+   "source": "estimado",
+   "aliases": []
+  },
+  {
+   "id": "core-ultra-7-265k",
+   "name": "Core Ultra 7 265K",
+   "brand": "Intel",
+   "cores": "20/20",
+   "year": 2024,
+   "score": 70.3,
+   "source": "toms-2026",
+   "aliases": [
+    "Ultra 7 265KF"
+   ]
+  },
+  {
+   "id": "ryzen-9-7900x",
+   "name": "Ryzen 9 7900X",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2022,
+   "score": 69.2,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-7700",
+   "name": "Ryzen 7 7700",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2023,
+   "score": 68.5,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-14600",
+   "name": "Core i5-14600",
+   "brand": "Intel",
+   "cores": "14/20",
+   "year": 2024,
+   "score": 67.7,
+   "source": "estimado",
+   "aliases": [
+    "i5-14600F"
+   ]
+  },
+  {
+   "id": "ryzen-9-7900",
+   "name": "Ryzen 9 7900",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2023,
+   "score": 67.4,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-7600x",
+   "name": "Ryzen 5 7600X",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2022,
+   "score": 67.3,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-ultra-5-245k",
+   "name": "Core Ultra 5 245K",
+   "brand": "Intel",
+   "cores": "14/14",
+   "year": 2024,
+   "score": 67.1,
+   "source": "toms-2026",
+   "aliases": []
+  },
+  {
+   "id": "core-i7-12700k",
+   "name": "Core i7-12700K",
+   "brand": "Intel",
+   "cores": "12/20",
+   "year": 2021,
+   "score": 65.8,
+   "source": "toms-2026",
+   "aliases": [
+    "i7-12700KF"
+   ]
+  },
+  {
+   "id": "ryzen-5-7600",
+   "name": "Ryzen 5 7600",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2023,
+   "score": 63.4,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i9-12900k",
+   "name": "Core i9-12900K",
+   "brand": "Intel",
+   "cores": "16/24",
+   "year": 2021,
+   "score": 62.9,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i9-12900KF"
+   ]
+  },
+  {
+   "id": "core-ultra-5-225",
+   "name": "Core Ultra 5 225",
+   "brand": "Intel",
+   "cores": "10/10",
+   "year": 2025,
+   "score": 62.5,
+   "source": "toms-2026",
+   "aliases": [
+    "Ultra 5 225F"
+   ]
+  },
+  {
+   "id": "core-i5-12600k",
+   "name": "Core i5-12600K",
+   "brand": "Intel",
+   "cores": "10/16",
+   "year": 2021,
+   "score": 60.8,
+   "source": "toms-2026",
+   "aliases": [
+    "i5-12600KF"
+   ]
+  },
+  {
+   "id": "core-i9-11900k",
+   "name": "Core i9-11900K",
+   "brand": "Intel",
+   "cores": "8/16",
+   "year": 2021,
+   "score": 58.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-14400",
+   "name": "Core i5-14400",
+   "brand": "Intel",
+   "cores": "10/16",
+   "year": 2024,
+   "score": 58.0,
+   "source": "toms-2026",
+   "aliases": [
+    "i5-14400F"
+   ]
+  },
+  {
+   "id": "ryzen-9-5950x",
+   "name": "Ryzen 9 5950X",
+   "brand": "AMD",
+   "cores": "16/32",
+   "year": 2020,
+   "score": 57.3,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-9-5900x",
+   "name": "Ryzen 9 5900X",
+   "brand": "AMD",
+   "cores": "12/24",
+   "year": 2020,
+   "score": 57.0,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-5800x",
+   "name": "Ryzen 7 5800X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2020,
+   "score": 56.4,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-13400",
+   "name": "Core i5-13400",
+   "brand": "Intel",
+   "cores": "10/16",
+   "year": 2023,
+   "score": 56.1,
+   "source": "estimado",
+   "aliases": [
+    "i5-13400F"
+   ]
+  },
+  {
+   "id": "ryzen-7-5700x",
+   "name": "Ryzen 7 5700X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2022,
+   "score": 55.3,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i7-11700k",
+   "name": "Core i7-11700K",
+   "brand": "Intel",
+   "cores": "8/16",
+   "year": 2021,
+   "score": 54.3,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-5600x",
+   "name": "Ryzen 5 5600X",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2020,
+   "score": 53.7,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i9-10900k",
+   "name": "Core i9-10900K",
+   "brand": "Intel",
+   "cores": "10/20",
+   "year": 2020,
+   "score": 53.5,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-12400",
+   "name": "Core i5-12400",
+   "brand": "Intel",
+   "cores": "6/12",
+   "year": 2022,
+   "score": 53.0,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i5-12400F"
+   ]
+  },
+  {
+   "id": "core-i5-11600k",
+   "name": "Core i5-11600K",
+   "brand": "Intel",
+   "cores": "6/12",
+   "year": 2021,
+   "score": 52.9,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-5600",
+   "name": "Ryzen 5 5600",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2022,
+   "score": 52.1,
+   "source": "estimado",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-11400",
+   "name": "Core i5-11400",
+   "brand": "Intel",
+   "cores": "6/12",
+   "year": 2021,
+   "score": 51.0,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i5-11400F"
+   ]
+  },
+  {
+   "id": "core-i7-10700k",
+   "name": "Core i7-10700K",
+   "brand": "Intel",
+   "cores": "8/16",
+   "year": 2020,
+   "score": 50.7,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-5700g",
+   "name": "Ryzen 7 5700G",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2021,
+   "score": 48.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i3-12100",
+   "name": "Core i3-12100",
+   "brand": "Intel",
+   "cores": "4/8",
+   "year": 2022,
+   "score": 47.7,
+   "source": "estimado",
+   "aliases": [
+    "i3-12100F"
+   ]
+  },
+  {
+   "id": "core-i5-10600k",
+   "name": "Core i5-10600K",
+   "brand": "Intel",
+   "cores": "6/12",
+   "year": 2020,
+   "score": 47.5,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i5-10600KF"
+   ]
+  },
+  {
+   "id": "core-i7-9700k",
+   "name": "Core i7-9700K",
+   "brand": "Intel",
+   "cores": "8/8",
+   "year": 2018,
+   "score": 46.3,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i7-9700KF"
+   ]
+  },
+  {
+   "id": "core-i9-9900k",
+   "name": "Core i9-9900K",
+   "brand": "Intel",
+   "cores": "8/16",
+   "year": 2018,
+   "score": 46.2,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i9-9900KF"
+   ]
+  },
+  {
+   "id": "ryzen-5-5500",
+   "name": "Ryzen 5 5500",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2022,
+   "score": 45.6,
+   "source": "estimado",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-5600g",
+   "name": "Ryzen 5 5600G",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2021,
+   "score": 45.3,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-7-3700x",
+   "name": "Ryzen 7 3700X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2019,
+   "score": 44.9,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-3600",
+   "name": "Ryzen 5 3600",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2019,
+   "score": 43.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i7-8700k",
+   "name": "Core i7-8700K",
+   "brand": "Intel",
+   "cores": "6/12",
+   "year": 2017,
+   "score": 43.1,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-3-3300x",
+   "name": "Ryzen 3 3300X",
+   "brand": "AMD",
+   "cores": "4/8",
+   "year": 2020,
+   "score": 42.5,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-9600k",
+   "name": "Core i5-9600K",
+   "brand": "Intel",
+   "cores": "6/6",
+   "year": 2018,
+   "score": 42.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i5-9400f",
+   "name": "Core i5-9400F",
+   "brand": "Intel",
+   "cores": "6/6",
+   "year": 2019,
+   "score": 40.8,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i5-9400"
+   ]
+  },
+  {
+   "id": "core-i5-8400",
+   "name": "Core i5-8400",
+   "brand": "Intel",
+   "cores": "6/6",
+   "year": 2017,
+   "score": 40.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i3-10100",
+   "name": "Core i3-10100",
+   "brand": "Intel",
+   "cores": "4/8",
+   "year": 2020,
+   "score": 38.9,
+   "source": "toms-legado-convertido",
+   "aliases": [
+    "i3-10100F"
+   ]
+  },
+  {
+   "id": "ryzen-7-2700x",
+   "name": "Ryzen 7 2700X",
+   "brand": "AMD",
+   "cores": "8/16",
+   "year": 2018,
+   "score": 37.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-2600x",
+   "name": "Ryzen 5 2600X",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2018,
+   "score": 36.2,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "core-i3-9100",
+   "name": "Core i3-9100",
+   "brand": "Intel",
+   "cores": "4/4",
+   "year": 2019,
+   "score": 32.7,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-1600x",
+   "name": "Ryzen 5 1600X",
+   "brand": "AMD",
+   "cores": "6/12",
+   "year": 2017,
+   "score": 31.5,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-5-3400g",
+   "name": "Ryzen 5 3400G",
+   "brand": "AMD",
+   "cores": "4/8",
+   "year": 2019,
+   "score": 30.7,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-3-3200g",
+   "name": "Ryzen 3 3200G",
+   "brand": "AMD",
+   "cores": "4/4",
+   "year": 2019,
+   "score": 28.9,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  },
+  {
+   "id": "ryzen-3-2200g",
+   "name": "Ryzen 3 2200G",
+   "brand": "AMD",
+   "cores": "4/4",
+   "year": 2018,
+   "score": 26.5,
+   "source": "toms-legado-convertido",
+   "aliases": []
+  }
+ ]
+}
