@@ -22,7 +22,19 @@
     "1440": 167.3,
     "2160": 110.8
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 125.7,
+    "1440": 100.8,
+    "2160": 64.1
+   }
   },
   {
    "id": "rtx-4090",
@@ -35,7 +47,19 @@
     "1440": 143.4,
     "2160": 89.1
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 112.3,
+    "1440": 87.7,
+    "2160": 52.2
+   }
   },
   {
    "id": "rtx-5080",
@@ -48,7 +72,19 @@
     "1440": 128.3,
     "2160": 77.4
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 98.3,
+    "1440": 74.0,
+    "2160": 42.1
+   }
   },
   {
    "id": "rx-7900-xtx",
@@ -61,7 +97,19 @@
     "1440": 122.3,
     "2160": 70.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 70.4,
+    "1440": 50.5,
+    "2160": 27.3
+   }
   },
   {
    "id": "rtx-4080-super",
@@ -74,7 +122,19 @@
     "1440": 118.6,
     "2160": 69.4
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 94.3,
+    "1440": 69.5,
+    "2160": 38.5
+   }
   },
   {
    "id": "rtx-4080",
@@ -87,7 +147,19 @@
     "1440": 117.5,
     "2160": 67.5
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 92.8,
+    "1440": 68.4,
+    "2160": 37.4
+   }
   },
   {
    "id": "rtx-5070-ti",
@@ -100,7 +172,19 @@
     "1440": 116.8,
     "2160": 68.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 90.4,
+    "1440": 66.2,
+    "2160": 36.7
+   }
   },
   {
    "id": "rx-9070-xt",
@@ -113,7 +197,19 @@
     "1440": 116.5,
     "2160": 65.8
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation"
+   },
+   "rt": {
+    "1080": 77.8,
+    "1440": 55.5,
+    "2160": 30.1
+   }
   },
   {
    "id": "rx-7900-xt",
@@ -126,7 +222,19 @@
     "1440": 108.0,
     "2160": 59.8
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 61.7,
+    "1440": 43.5,
+    "2160": 23.1
+   }
   },
   {
    "id": "rtx-4070-ti-super",
@@ -139,7 +247,19 @@
     "1440": 104.0,
     "2160": 58.5
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 87.9,
+    "1440": 60.0,
+    "2160": 32.2
+   }
   },
   {
    "id": "rx-9070",
@@ -152,7 +272,19 @@
     "1440": 104.0,
     "2160": 57.7
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation"
+   },
+   "rt": {
+    "1080": 67.6,
+    "1440": 47.6,
+    "2160": 25.8
+   }
   },
   {
    "id": "rtx-3090-ti",
@@ -165,7 +297,19 @@
     "1440": 99.9,
     "2160": 59.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 72.3,
+    "1440": 52.2,
+    "2160": 29.4
+   }
   },
   {
    "id": "rtx-4070-ti",
@@ -178,7 +322,19 @@
     "1440": 97.9,
     "2160": 53.9
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 78.5,
+    "1440": 55.3,
+    "2160": 23.9
+   }
   },
   {
    "id": "rtx-5070",
@@ -191,7 +347,19 @@
     "1440": 96.4,
     "2160": 54.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 74.1,
+    "1440": 51.5,
+    "2160": 22.7
+   }
   },
   {
    "id": "rtx-3090",
@@ -204,7 +372,19 @@
     "1440": 91.5,
     "2160": 53.1
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 66.5,
+    "1440": 47.4,
+    "2160": 26.3
+   }
   },
   {
    "id": "rtx-4070-super",
@@ -217,7 +397,19 @@
     "1440": 91.2,
     "2160": 49.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 72.5,
+    "1440": 43.6,
+    "2160": 22.1
+   }
   },
   {
    "id": "rx-6950-xt",
@@ -230,7 +422,19 @@
     "1440": 89.5,
     "2160": 48.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 46.9,
+    "1440": 32.8,
+    "2160": 15.6
+   }
   },
   {
    "id": "rtx-3080-ti",
@@ -243,7 +447,19 @@
     "1440": 89.1,
     "2160": 51.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 64.6,
+    "1440": 46.2,
+    "2160": 18.0
+   }
   },
   {
    "id": "rx-9070-gre",
@@ -256,7 +472,19 @@
     "1440": 86.6,
     "2160": 46.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation"
+   },
+   "rt": {
+    "1080": 58.4,
+    "1440": 37.3,
+    "2160": 15.5
+   }
   },
   {
    "id": "rx-7800-xt",
@@ -269,7 +497,19 @@
     "1440": 84.7,
     "2160": 45.1
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 48.4,
+    "1440": 33.5,
+    "2160": 15.1
+   }
   },
   {
    "id": "rx-6900-xt",
@@ -282,7 +522,19 @@
     "1440": 83.9,
     "2160": 44.9
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 45.2,
+    "1440": 32.1,
+    "2160": 15.1
+   }
   },
   {
    "id": "rtx-3080",
@@ -295,7 +547,19 @@
     "1440": 82.0,
     "2160": 43.9
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 51.3,
+    "1440": 34.7,
+    "2160": 13.8
+   }
   },
   {
    "id": "rx-6800-xt",
@@ -308,7 +572,19 @@
     "1440": 79.6,
     "2160": 42.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 42.0,
+    "1440": 29.6,
+    "2160": 14.1
+   }
   },
   {
    "id": "rtx-4070",
@@ -321,7 +597,19 @@
     "1440": 77.8,
     "2160": 41.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 63.8,
+    "1440": 38.6,
+    "2160": 19.3
+   }
   },
   {
    "id": "rtx-5060-ti-16gb",
@@ -334,7 +622,19 @@
     "1440": 73.4,
     "2160": 40.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 56.2,
+    "1440": 38.9,
+    "2160": 20.6
+   }
   },
   {
    "id": "rx-7700-xt",
@@ -347,7 +647,19 @@
     "1440": 72.7,
     "2160": 38.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 41.6,
+    "1440": 25.3,
+    "2160": 9.8
+   }
   },
   {
    "id": "rtx-5060-ti-8gb",
@@ -360,7 +672,19 @@
     "1440": 68.6,
     "2160": 28.1
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 46.0,
+    "1440": 26.6,
+    "2160": 7.2
+   }
   },
   {
    "id": "rx-9060-xt-16gb",
@@ -373,7 +697,19 @@
     "1440": 67.3,
     "2160": 35.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation"
+   },
+   "rt": {
+    "1080": 45.3,
+    "1440": 31.0,
+    "2160": 14.9
+   }
   },
   {
    "id": "rtx-3070-ti",
@@ -386,7 +722,19 @@
     "1440": 66.9,
     "2160": 26.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 42.1,
+    "1440": 27.7,
+    "2160": 8.8
+   }
   },
   {
    "id": "rx-9060-xt-8gb",
@@ -399,7 +747,19 @@
     "1440": 62.5,
     "2160": 29.7
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation"
+   },
+   "rt": {
+    "1080": 33.0,
+    "1440": 20.2,
+    "2160": 7.3
+   }
   },
   {
    "id": "rtx-4060-ti-16gb",
@@ -412,7 +772,19 @@
     "1440": 60.5,
     "2160": 31.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 48.3,
+    "1440": 32.7,
+    "2160": 16.8
+   }
   },
   {
    "id": "rtx-5060",
@@ -425,7 +797,19 @@
     "1440": 59.8,
     "2160": 21.8
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 40.9,
+    "1440": 24.6,
+    "2160": 6.8
+   }
   },
   {
    "id": "rtx-4060-ti-8gb",
@@ -438,7 +822,19 @@
     "1440": 58.9,
     "2160": 23.9
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 40.8,
+    "1440": 25.7,
+    "2160": 8.1
+   }
   },
   {
    "id": "rtx-3070",
@@ -451,7 +847,19 @@
     "1440": 58.2,
     "2160": 26.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 39.7,
+    "1440": 26.2,
+    "2160": 8.3
+   }
   },
   {
    "id": "rx-6750-xt",
@@ -464,7 +872,19 @@
     "1440": 57.6,
     "2160": 29.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 28.5,
+    "1440": 19.1,
+    "2160": 8.1
+   }
   },
   {
    "id": "rtx-2080-ti",
@@ -477,7 +897,20 @@
     "1440": 57.6,
     "2160": 25.7
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 32.9,
+    "1440": 23.0,
+    "2160": 10.3
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-6700-xt",
@@ -490,7 +923,19 @@
     "1440": 54.3,
     "2160": 28.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 27.1,
+    "1440": 18.0,
+    "2160": 7.9
+   }
   },
   {
    "id": "rtx-3060-ti",
@@ -503,7 +948,19 @@
     "1440": 51.0,
     "2160": 19.4
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 33.2,
+    "1440": 22.3,
+    "2160": 7.4
+   }
   },
   {
    "id": "arc-b580",
@@ -516,7 +973,19 @@
     "1440": 50.7,
     "2160": 27.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "XeSS 2",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "XeSS Frame Generation"
+   },
+   "rt": {
+    "1080": 34.9,
+    "1440": 23.1,
+    "2160": 3.8
+   }
   },
   {
    "id": "rtx-2080-super",
@@ -529,7 +998,20 @@
     "1440": 50.3,
     "2160": 21.7
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 29.4,
+    "1440": 20.1,
+    "2160": 8.7
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-7600-xt",
@@ -542,7 +1024,19 @@
     "1440": 50.2,
     "2160": 25.5
    },
-   "source": "toms-2026-ajustado"
+   "source": "toms-2026-ajustado",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 27.0,
+    "1440": 18.1,
+    "2160": 8.5
+   }
   },
   {
    "id": "rtx-4060",
@@ -555,7 +1049,19 @@
     "1440": 47.6,
     "2160": 17.4
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 33.6,
+    "1440": 21.3,
+    "2160": 6.8
+   }
   },
   {
    "id": "arc-a770-16gb",
@@ -568,7 +1074,20 @@
     "1440": 45.5,
     "2160": 20.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "XeSS",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "XeSS / FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 27.6,
+    "1440": 19.1,
+    "2160": 8.7
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-7600",
@@ -581,7 +1100,19 @@
     "1440": 45.4,
     "2160": 18.4
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 16.0,
+    "1440": 9.3,
+    "2160": 4.1
+   }
   },
   {
    "id": "rtx-5050",
@@ -594,7 +1125,19 @@
     "1440": 45.2,
     "2160": 17.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 31.2,
+    "1440": 18.7,
+    "2160": 6.2
+   }
   },
   {
    "id": "rtx-2070-super",
@@ -607,7 +1150,20 @@
     "1440": 44.5,
     "2160": 18.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 26.5,
+    "1440": 17.8,
+    "2160": 7.2
+   },
+   "rtEstimated": true
   },
   {
    "id": "arc-b570",
@@ -620,7 +1176,19 @@
     "1440": 44.3,
     "2160": 19.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "XeSS 2",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "XeSS Frame Generation"
+   },
+   "rt": {
+    "1080": 19.8,
+    "1440": 13.1,
+    "2160": 3.3
+   }
   },
   {
    "id": "rtx-3060-12gb",
@@ -633,7 +1201,19 @@
     "1440": 41.9,
     "2160": 22.2
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 30.4,
+    "1440": 20.7,
+    "2160": 9.5
+   }
   },
   {
    "id": "arc-a750",
@@ -646,7 +1226,20 @@
     "1440": 40.9,
     "2160": 18.4
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "XeSS",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "XeSS / FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 25.4,
+    "1440": 17.2,
+    "2160": 7.7
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-6600-xt",
@@ -659,7 +1252,19 @@
     "1440": 40.7,
     "2160": 17.3
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 17.2,
+    "1440": 9.1,
+    "2160": 3.4
+   }
   },
   {
    "id": "rx-5700-xt",
@@ -672,7 +1277,14 @@
     "1440": 40.4,
     "2160": 17.3
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rtx-2070",
@@ -685,7 +1297,20 @@
     "1440": 39.4,
     "2160": 16.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 23.9,
+    "1440": 15.8,
+    "2160": 6.4
+   },
+   "rtEstimated": true
   },
   {
    "id": "gtx-1080-ti",
@@ -698,7 +1323,14 @@
     "1440": 38.2,
     "2160": 17.4
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-6650-xt",
@@ -711,7 +1343,19 @@
     "1440": 38.0,
     "2160": 19.0
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 15.5,
+    "1440": 9.2,
+    "2160": 3.4
+   }
   },
   {
    "id": "rtx-2060-super",
@@ -724,7 +1368,20 @@
     "1440": 36.8,
     "2160": 15.0
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 22.4,
+    "1440": 14.7,
+    "2160": 6.0
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-5700",
@@ -737,7 +1394,14 @@
     "1440": 35.6,
     "2160": 14.5
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-6600",
@@ -750,7 +1414,19 @@
     "1440": 33.7,
     "2160": 14.5
    },
-   "source": "toms-2026-ajustado"
+   "source": "toms-2026-ajustado",
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 12.8,
+    "1440": 7.7,
+    "2160": 3.1
+   }
   },
   {
    "id": "rx-5600-xt",
@@ -763,7 +1439,14 @@
     "1440": 32.0,
     "2160": 11.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-vega-64",
@@ -776,7 +1459,14 @@
     "1440": 31.7,
     "2160": 13.9
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rtx-2060",
@@ -789,7 +1479,20 @@
     "1440": 30.5,
     "2160": 10.6
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 19.0,
+    "1440": 12.2,
+    "2160": 4.2
+   },
+   "rtEstimated": true
   },
   {
    "id": "gtx-1080",
@@ -802,7 +1505,14 @@
     "1440": 30.0,
     "2160": 12.2
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rtx-3050",
@@ -815,7 +1525,19 @@
     "1440": 29.8,
     "2160": 12.6
    },
-   "source": "toms-2026"
+   "source": "toms-2026",
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 19.6,
+    "1440": 12.6,
+    "2160": 4.5
+   }
   },
   {
    "id": "gtx-1070-ti",
@@ -828,7 +1550,14 @@
     "1440": 28.9,
     "2160": 11.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-vega-56",
@@ -841,7 +1570,14 @@
     "1440": 28.2,
     "2160": 11.5
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1660-super",
@@ -854,7 +1590,14 @@
     "1440": 25.4,
     "2160": 8.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1660-ti",
@@ -867,7 +1610,14 @@
     "1440": 25.4,
     "2160": 8.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1070",
@@ -880,7 +1630,14 @@
     "1440": 25.2,
     "2160": 10.3
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1660",
@@ -893,7 +1650,14 @@
     "1440": 23.1,
     "2160": 8.0
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-590",
@@ -906,7 +1670,14 @@
     "1440": 22.1,
     "2160": 9.0
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-5500-xt-8gb",
@@ -919,7 +1690,14 @@
     "1440": 21.5,
     "2160": 8.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-580-8gb",
@@ -932,7 +1710,14 @@
     "1440": 19.8,
     "2160": 8.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1060-6gb",
@@ -945,7 +1730,14 @@
     "1440": 17.5,
     "2160": 6.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1650-super",
@@ -958,7 +1750,14 @@
     "1440": 16.1,
     "2160": 3.9
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1650",
@@ -971,7 +1770,14 @@
     "1440": 15.4,
     "2160": 3.8
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-570-4gb",
@@ -984,7 +1790,14 @@
     "1440": 15.2,
     "2160": 3.7
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "arc-a380",
@@ -997,7 +1810,20 @@
     "1440": 14.8,
     "2160": 5.1
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": true,
+    "upscaler": "XeSS",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "XeSS / FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 10.2,
+    "1440": 6.2,
+    "2160": 2.1
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-6500-xt",
@@ -1010,7 +1836,14 @@
     "1440": 13.7,
     "2160": 3.4
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "rx-6400",
@@ -1023,7 +1856,14 @@
     "1440": 12.9,
     "2160": 3.2
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   },
   {
    "id": "gtx-1050-ti",
@@ -1036,7 +1876,14 @@
     "1440": 10.6,
     "2160": 2.6
    },
-   "source": "toms-legado-convertido"
+   "source": "toms-legado-convertido",
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
   }
  ]
 }

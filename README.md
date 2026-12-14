@@ -9,7 +9,8 @@ Escolha o jogo, a resolução, a qualidade gráfica e a meta de FPS. O SpecMatch
 
 - três combinações prontas: **Mínimo**, **Equilibrado** e **Com folga**;
 - todas as placas de vídeo e processadores que chegam lá, do mais fraco ao mais forte;
-- no modo **Meu PC**: quanto o seu computador roda em cada jogo e quem segura o desempenho, a placa ou o processador.
+- no modo **Meu PC**: quanto o seu computador roda em cada jogo e quem segura o desempenho, a placa ou o processador. O botão "Detectar minha placa de vídeo" lê o modelo pelo navegador (Chrome/Edge);
+- opções de ray tracing, upscaling (DLSS/FSR/XeSS) e geração de quadros.
 
 👉 **[danielmelloo.github.io/SpecMatch](https://danielmelloo.github.io/SpecMatch/)**
 
@@ -28,10 +29,17 @@ Os testes automáticos medem a precisão do modelo a cada commit:
 
 | Teste | Erro médio |
 | --- | --- |
-| Reproduzir as medições usadas | ~5% |
-| Prever uma placa sem usar a medição dela (validação cruzada) | ~11% |
+| Reproduzir as medições usadas (425 pontos) | ~8% |
+| Prever uma placa sem usar a medição dela (validação cruzada, 340 pontos) | ~11% |
 
-Os valores consideram o jogo **sem DLSS/FSR, sem geração de quadros e sem ray tracing**.
+### Ray tracing, upscaling e geração de quadros
+
+São opções na tela, desligadas por padrão:
+
+- **Upscaling** (DLSS / FSR / XeSS): calcula na resolução interna (Qualidade 67%, Equilibrado 58%, Desempenho 50%) com ~10% de custo. Cada placa mostra qual tecnologia usa: DLSS 4, FSR 4 e XeSS têm IA; FSR 3 (Radeon até a série 7000, GTX) tem imagem pior. Com upscaling ligado, as recomendações preferem placas com IA.
+- **Ray tracing**: perda média de cada placa na suíte de RT do Tom's Hardware. É a parte menos precisa.
+- **Geração de quadros**: 2× ≈ 1,75× os quadros exibidos e 4× ≈ 3,1× (só RTX 50), sobre um fps base ~10% menor. O app mostra o fps base, que é o que define a resposta aos comandos.
+- Jogos que não oferecem a tecnologia (ex.: Valorant e CS2 sem geração de quadros) ignoram a opção, via campo `tech` em `data/games.json`.
 
 ## Estrutura
 
@@ -42,7 +50,7 @@ assets/js/engine.js     motor de cálculo (funções puras, roda no navegador e 
 assets/js/app.js        interface
 data/gpus.json          79 placas de vídeo (gerado)
 data/cpus.json          76 processadores (gerado)
-data/games.json         jogos e suas medições (editado à mão)
+data/games.json         48 jogos e suas medições (editado à mão)
 tools/build_hardware.py gera gpus.json e cpus.json a partir das tabelas do Tom's Hardware
 tests/engine.test.mjs   testes de consistência e de precisão
 .github/workflows/      roda os testes a cada push
@@ -71,7 +79,7 @@ node --test tests/*.test.mjs
 
 ## Como adicionar um jogo
 
-Abra `data/games.json` e acrescente um item como este:
+Abra `data/games.json` e acrescente um item. Dá para usar poucos dados: uma única medição já funciona; com mais placas, a precisão aumenta.
 
 ```json
 {
@@ -83,10 +91,15 @@ Abra `data/games.json` e acrescente um item como este:
 }
 ```
 
-- `refs[].fps`: FPS medido em `[baixa, média, alta, ultra]` em 1080p, depois `ultra 1440p` e `ultra 4K`. Use `null` quando não houver medição. Quanto mais placas, melhor a precisão.
+- `refs[].fps`: FPS medido em `[baixa, média, alta, ultra]` em 1080p, depois `ultra 1440p` e `ultra 4K`. Use `null` quando não houver medição.
+- `refs[].points` (alternativa mais flexível): medições soltas, por exemplo `{ "res": "1440", "q": "ultra", "fps": 84 }`. Aceita `"up": "q" | "b" | "p"` para testes feitos com upscaling (como os do Adrenaline) e `"rt": true` para testes com ray tracing.
+- `refs[].w` (opcional): peso da medição, por exemplo para dar mais valor a dados mais recentes.
 - `refs[].gpu`: o `id` da placa em `data/gpus.json`.
 - `cpuCap`: FPS máximo do jogo com o processador mais rápido. Sem uma medição direta, use cerca de 1,2× o maior valor de "baixa" medido.
 - `fpsCap` (opcional): trava de FPS do próprio jogo.
+- `rt` (opcional): `"none"` se o jogo não tem ray tracing; `"always"` se é obrigatório e já está nas medições.
+- `tech` (opcional): `{ "up": false, "fg": false }` quando o jogo não tem upscaling ou geração de quadros.
+- `unsupportedGpus` (opcional): placas que o jogo não aceita.
 - `confidence`: `alta` (3 ou mais placas, ou 2 gerações diferentes), `média` ou `baixa`.
 
 Rode os testes antes do commit.
@@ -99,7 +112,7 @@ Edite as tabelas em `tools/build_hardware.py` e rode `python3 tools/build_hardwa
 
 - [Tom's Hardware — GPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)
 - [Tom's Hardware — CPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html)
-- [Notebookcheck](https://www.notebookcheck.net/) — medições por jogo; os links de cada página estão em `data/games.json`
+- [Notebookcheck](https://www.notebookcheck.net/), [Adrenaline](https://www.adrenaline.com.br/) (gráficos em benchmarks.com.br) e [TechSpot](https://www.techspot.com/) — medições por jogo; os links de cada página estão em `data/games.json`
 
 ## Autor
 
