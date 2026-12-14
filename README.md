@@ -1,118 +1,60 @@
-# SpecMatch
+<div align="center">
 
-![Site](https://img.shields.io/website?down_color=important&down_message=offline&style=for-the-badge&up_color=lime&up_message=online&url=https%3A%2F%2Fdanielmelloo.github.io%2FSpecMatch%2F)
-![Testes](https://img.shields.io/github/actions/workflow/status/DanielMelloo/SpecMatch/ci.yml?label=testes&style=for-the-badge)
+<img src="assets/img/icon.svg" width="72" alt="">
+
+# SpecMatch
 
 **Qual placa de vídeo e processador rodam o seu jogo no FPS que você quer?**
 
-Escolha o jogo, a resolução, a qualidade gráfica e a meta de FPS. O SpecMatch mostra:
+[![Site](https://img.shields.io/website?down_color=important&down_message=offline&style=for-the-badge&up_color=lime&up_message=online&url=https%3A%2F%2Fdanielmelloo.github.io%2FSpecMatch%2F)](https://danielmelloo.github.io/SpecMatch/)
+[![Testes](https://img.shields.io/github/actions/workflow/status/DanielMelloo/SpecMatch/ci.yml?label=testes&style=for-the-badge)](https://github.com/DanielMelloo/SpecMatch/actions)
 
-- três combinações prontas: **Mínimo**, **Equilibrado** e **Com folga**;
-- todas as placas de vídeo e processadores que chegam lá, do mais fraco ao mais forte;
-- no modo **Meu PC**: quanto o seu computador roda em cada jogo e quem segura o desempenho, a placa ou o processador. O botão "Detectar minha placa de vídeo" lê o modelo pelo navegador (Chrome/Edge);
-- opções de ray tracing, upscaling (DLSS/FSR/XeSS) e geração de quadros.
+### 👉 [Abrir o SpecMatch](https://danielmelloo.github.io/SpecMatch/)
 
-👉 **[danielmelloo.github.io/SpecMatch](https://danielmelloo.github.io/SpecMatch/)**
+</div>
 
-Os links podem ser compartilhados: a URL guarda o jogo, a resolução, a qualidade e o FPS escolhidos.
+![Tela "Quero jogar": Cyberpunk 2077 em 1440p a 90 fps, com as combinações Mínimo, Equilibrado e Com folga](docs/quero-jogar.png)
 
-## Como o cálculo funciona
+## O que ele faz
 
-```
-fps = mínimo(limite da placa de vídeo, limite do processador, trava do jogo)
-```
+Montar ou atualizar um PC geralmente começa com uma pergunta simples: *"isso roda o jogo que eu quero, do jeito que eu quero?"* O SpecMatch responde com base em benchmarks reais, não em "requisitos mínimos" de caixa.
 
-- **Limite da placa**: o Tom's Hardware mede a média de FPS de cada placa numa suíte de jogos atuais. Para cada jogo do SpecMatch há medições reais em uma ou mais placas, principalmente do Notebookcheck. A comparação entre as duas diz quanto aquele jogo é mais leve ou mais pesado que a média, e quanto ele ganha ao baixar a qualidade.
-- **Limite do processador**: índice de jogos do Tom's Hardware (Ryzen 7 9850X3D = 100) aplicado ao teto de FPS de cada jogo.
+**Quero jogar** — você escolhe o jogo, a resolução, a qualidade gráfica e o FPS desejado. O site mostra:
 
-Os testes automáticos medem a precisão do modelo a cada commit:
+- três combinações prontas de placa e processador: **Mínimo**, **Equilibrado** e **Com folga**;
+- todas as placas de vídeo e processadores que chegam lá, da mais fraca para a mais forte;
+- avisos quando a memória de vídeo é pouca ou quando o próprio jogo trava o FPS.
 
-| Teste | Erro médio |
-| --- | --- |
-| Reproduzir as medições usadas (425 pontos) | ~8% |
-| Prever uma placa sem usar a medição dela (validação cruzada, 340 pontos) | ~11% |
+**Meu PC** — você informa a sua placa e o seu processador e vê quantos FPS eles fazem em cada jogo e quem está segurando o desempenho em cada um. O site também tenta identificar a sua placa de vídeo pelo navegador.
 
-### Ray tracing, upscaling e geração de quadros
+![Tela "Meu PC": RTX 4060 com Ryzen 5 5600, FPS estimado em cada jogo e quem limita](docs/meu-pc.png)
 
-São opções na tela, desligadas por padrão:
+Também dá para ligar **ray tracing**, **upscaling** (DLSS, FSR, XeSS) e **geração de quadros**. Cada placa mostra qual tecnologia usa, porque um FSR 3 não entrega a mesma imagem que um DLSS 4 ou FSR 4.
 
-- **Upscaling** (DLSS / FSR / XeSS): calcula na resolução interna (Qualidade 67%, Equilibrado 58%, Desempenho 50%) com ~10% de custo. Cada placa mostra qual tecnologia usa: DLSS 4, FSR 4 e XeSS têm IA; FSR 3 (Radeon até a série 7000, GTX) tem imagem pior. Com upscaling ligado, as recomendações preferem placas com IA.
-- **Ray tracing**: perda média de cada placa na suíte de RT do Tom's Hardware. É a parte menos precisa.
-- **Geração de quadros**: 2× ≈ 1,75× os quadros exibidos e 4× ≈ 3,1× (só RTX 50), sobre um fps base ~10% menor. O app mostra o fps base, que é o que define a resposta aos comandos.
-- Jogos que não oferecem a tecnologia (ex.: Valorant e CS2 sem geração de quadros) ignoram a opção, via campo `tech` em `data/games.json`.
+Os links são compartilháveis: o endereço da página guarda tudo o que você escolheu.
 
-## Estrutura
+## Números
 
-```
-index.html              página (sem etapa de build)
-assets/css/style.css    estilos, tema claro e escuro automático
-assets/js/engine.js     motor de cálculo (funções puras, roda no navegador e no Node)
-assets/js/app.js        interface
-data/gpus.json          79 placas de vídeo (gerado)
-data/cpus.json          76 processadores (gerado)
-data/games.json         48 jogos e suas medições (editado à mão)
-tools/build_hardware.py gera gpus.json e cpus.json a partir das tabelas do Tom's Hardware
-tests/engine.test.mjs   testes de consistência e de precisão
-.github/workflows/      roda os testes a cada push
-```
+- **79** placas de vídeo, da GTX 1050 Ti à RTX 5090
+- **76** processadores, do Ryzen 3 2200G ao Ryzen 7 9850X3D
+- **48** jogos, de CS2 e Valorant a Cyberpunk, Forza Horizon 6 e Battlefield 6
 
-## Publicação
+## De onde vêm os dados
 
-O site é estático e o GitHub Pages publica direto da branch `main`. Basta dar commit: em um ou dois minutos o site atualiza sozinho. Não tem build, nem dependência para instalar.
+- [Tom's Hardware](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html): desempenho médio de cada placa e de cada processador em jogos, inclusive com ray tracing
+- [Notebookcheck](https://www.notebookcheck.net/), [Adrenaline](https://www.adrenaline.com.br/) e [TechSpot](https://www.techspot.com/): medições de FPS jogo a jogo
 
-A cada push, o GitHub Actions roda os testes. Se um dado quebrar o modelo, o commit aparece com um ❌ no GitHub.
+Com essas medições, o SpecMatch calcula quanto cada jogo é mais leve ou mais pesado que a média e aplica isso a todas as placas. O FPS final é o menor entre o que a placa e o que o processador conseguem entregar.
 
-## Rodar no computador
+## Quão certo é?
 
-Os dados são carregados com `fetch`, então é preciso um servidor local (abrir o `index.html` direto não funciona):
+Testes automáticos rodam a cada atualização. Quando escondemos a medição de uma placa e pedimos para o modelo adivinhá-la, ele erra em média **cerca de 11%**. Conte com uma margem de ±15%. Cada jogo tem um selo de precisão (alta, média ou baixa), conforme a quantidade de medições disponíveis.
 
-```bash
-python3 -m http.server 8000
-# abra http://localhost:8000
-```
+São estimativas: cenas diferentes, atualizações do jogo e drivers mudam o resultado real.
 
-Testes (Node 20 ou mais novo):
+## Contribuindo
 
-```bash
-node --test tests/*.test.mjs
-```
-
-## Como adicionar um jogo
-
-Abra `data/games.json` e acrescente um item. Dá para usar poucos dados: uma única medição já funciona; com mais placas, a precisão aumenta.
-
-```json
-{
-  "id": "meu-jogo", "name": "Meu Jogo", "aliases": ["mj"], "year": 2025, "genre": "Ação", "esports": false,
-  "cpuCap": 200, "confidence": "média", "src": ["nbc-4070"],
-  "refs": [
-    { "gpu": "rtx-4070", "fps": [150, 120, 100, 80, 60, 35] }
-  ]
-}
-```
-
-- `refs[].fps`: FPS medido em `[baixa, média, alta, ultra]` em 1080p, depois `ultra 1440p` e `ultra 4K`. Use `null` quando não houver medição.
-- `refs[].points` (alternativa mais flexível): medições soltas, por exemplo `{ "res": "1440", "q": "ultra", "fps": 84 }`. Aceita `"up": "q" | "b" | "p"` para testes feitos com upscaling (como os do Adrenaline) e `"rt": true` para testes com ray tracing.
-- `refs[].w` (opcional): peso da medição, por exemplo para dar mais valor a dados mais recentes.
-- `refs[].gpu`: o `id` da placa em `data/gpus.json`.
-- `cpuCap`: FPS máximo do jogo com o processador mais rápido. Sem uma medição direta, use cerca de 1,2× o maior valor de "baixa" medido.
-- `fpsCap` (opcional): trava de FPS do próprio jogo.
-- `rt` (opcional): `"none"` se o jogo não tem ray tracing; `"always"` se é obrigatório e já está nas medições.
-- `tech` (opcional): `{ "up": false, "fg": false }` quando o jogo não tem upscaling ou geração de quadros.
-- `unsupportedGpus` (opcional): placas que o jogo não aceita.
-- `confidence`: `alta` (3 ou mais placas, ou 2 gerações diferentes), `média` ou `baixa`.
-
-Rode os testes antes do commit.
-
-## Como adicionar placas ou processadores
-
-Edite as tabelas em `tools/build_hardware.py` e rode `python3 tools/build_hardware.py`. Faça commit do script e dos JSON gerados juntos.
-
-## Fontes
-
-- [Tom's Hardware — GPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html)
-- [Tom's Hardware — CPU Benchmarks Hierarchy](https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html)
-- [Notebookcheck](https://www.notebookcheck.net/), [Adrenaline](https://www.adrenaline.com.br/) (gráficos em benchmarks.com.br) e [TechSpot](https://www.techspot.com/) — medições por jogo; os links de cada página estão em `data/games.json`
+Achou um número errado ou quer um jogo que não está lá? Abra uma [issue](https://github.com/DanielMelloo/SpecMatch/issues) com o link do benchmark, ou veja o [guia de contribuição](CONTRIBUTING.md) para editar os dados direto.
 
 ## Autor
 
@@ -120,4 +62,4 @@ Edite as tabelas em `tools/build_hardware.py` e rode `python3 tools/build_hardwa
 
 ## Licença
 
-GNU GPL v2. Veja [LICENSE](LICENSE). A fonte Lato é distribuída sob a SIL Open Font License (`assets/fonts/OFL.txt`).
+GNU GPL v2, veja [LICENSE](LICENSE). A fonte Lato é distribuída sob a SIL Open Font License (`assets/fonts/OFL.txt`).
