@@ -90,6 +90,58 @@ ADJUST = {
     "Radeon RX 6600": lambda v: (v[0], round(40.7 * v[0] / 62.7, 1), v[2]),
 }
 
+# Ray tracing — Tom's Hardware 2026, suíte de 8 jogos com RT, nativo: 1080p, 1440p, 4K Ultra
+TOMS_RT_2026 = {
+    "GeForce RTX 5090": (125.7, 100.8, 64.1), "GeForce RTX 4090": (112.3, 87.7, 52.2),
+    "GeForce RTX 5080": (98.3, 74.0, 42.1), "GeForce RTX 4080 Super": (94.3, 69.5, 38.5),
+    "GeForce RTX 4080": (92.8, 68.4, 37.4), "GeForce RTX 5070 Ti": (90.4, 66.2, 36.7),
+    "GeForce RTX 4070 Ti Super": (87.9, 60.0, 32.2), "Radeon RX 9070 XT": (77.8, 55.5, 30.1),
+    "GeForce RTX 4070 Ti": (78.5, 55.3, 23.9), "GeForce RTX 3090 Ti": (72.3, 52.2, 29.4),
+    "GeForce RTX 5070": (74.1, 51.5, 22.7), "Radeon RX 7900 XTX": (70.4, 50.5, 27.3),
+    "Radeon RX 9070": (67.6, 47.6, 25.8), "GeForce RTX 3090": (66.5, 47.4, 26.3),
+    "GeForce RTX 4070 Super": (72.5, 43.6, 22.1), "GeForce RTX 3080 Ti": (64.6, 46.2, 18.0),
+    "Radeon RX 7900 XT": (61.7, 43.5, 23.1), "GeForce RTX 4070": (63.8, 38.6, 19.3),
+    "GeForce RTX 5060 Ti 16GB": (56.2, 38.9, 20.6), "Radeon RX 9070 GRE": (58.4, 37.3, 15.5),
+    "GeForce RTX 3080": (51.3, 34.7, 13.8), "GeForce RTX 4060 Ti 16GB": (48.3, 32.7, 16.8),
+    "Radeon RX 7800 XT": (48.4, 33.5, 15.1), "Radeon RX 6950 XT": (46.9, 32.8, 15.6),
+    "Radeon RX 6900 XT": (45.2, 32.1, 15.1), "Radeon RX 9060 XT 16GB": (45.3, 31.0, 14.9),
+    "Radeon RX 6800 XT": (42.0, 29.6, 14.1), "GeForce RTX 5060 Ti 8GB": (46.0, 26.6, 7.2),
+    "GeForce RTX 3070 Ti": (42.1, 27.7, 8.8), "Radeon RX 7700 XT": (41.6, 25.3, 9.8),
+    "GeForce RTX 4060 Ti 8GB": (40.8, 25.7, 8.1), "GeForce RTX 3070": (39.7, 26.2, 8.3),
+    "GeForce RTX 5060": (40.9, 24.6, 6.8), "GeForce RTX 3060 Ti": (33.2, 22.3, 7.4),
+    "Intel Arc B580": (34.9, 23.1, 3.8), "GeForce RTX 4060": (33.6, 21.3, 6.8),
+    "GeForce RTX 3060 12GB": (30.4, 20.7, 9.5), "Radeon RX 9060 XT 8GB": (33.0, 20.2, 7.3),
+    "GeForce RTX 5050": (31.2, 18.7, 6.2), "Radeon RX 6750 XT": (28.5, 19.1, 8.1),
+    "Radeon RX 7600 XT": (27.0, 18.1, 8.5), "Radeon RX 6700 XT": (27.1, 18.0, 7.9),
+    "GeForce RTX 3050": (19.6, 12.6, 4.5), "Intel Arc B570": (19.8, 13.1, 3.3),
+    "Radeon RX 6600 XT": (17.2, 9.1, 3.4), "Radeon RX 7600": (16.0, 9.3, 4.1),
+    "Radeon RX 6650 XT": (15.5, 9.2, 3.4), "Radeon RX 6600": (12.8, 9.1 * 7.7 / 9.1, 3.1),
+}
+# Placas com RT em hardware mas fora da tabela: razão RT/raster típica da arquitetura
+RT_RATIO_FALLBACK = {"GeForce RTX 20": 0.40, "Intel Arc A": 0.42}
+
+
+def features(name):
+    """Tecnologias de upscaling, geração de quadros e ray tracing por placa."""
+    n = name
+    if "RTX 50" in n:
+        return {"rt": True, "upscaler": "DLSS 4", "upscalerGood": True, "fg": 4, "fgName": "DLSS Multi Frame Generation"}
+    if "RTX 40" in n:
+        return {"rt": True, "upscaler": "DLSS 4", "upscalerGood": True, "fg": 2, "fgName": "DLSS Frame Generation"}
+    if "RTX 30" in n or "RTX 20" in n:
+        return {"rt": True, "upscaler": "DLSS 4", "upscalerGood": True, "fg": 2, "fgName": "FSR Frame Generation (via FSR 3)"}
+    if "RX 90" in n:
+        return {"rt": True, "upscaler": "FSR 4", "upscalerGood": True, "fg": 2, "fgName": "FSR Frame Generation"}
+    if "RX 7" in n or "RX 6" in n and "RX 6400" not in n and "RX 6500" not in n:
+        return {"rt": True, "upscaler": "FSR 3", "upscalerGood": False, "fg": 2, "fgName": "FSR 3 Frame Generation"}
+    if "Arc B" in n:
+        return {"rt": True, "upscaler": "XeSS 2", "upscalerGood": True, "fg": 2, "fgName": "XeSS Frame Generation"}
+    if "Arc A" in n:
+        return {"rt": True, "upscaler": "XeSS", "upscalerGood": True, "fg": 2, "fgName": "XeSS / FSR 3 Frame Generation"}
+    # GTX, RX 400/500/5000/Vega, RX 6400/6500: sem RT em hardware
+    return {"rt": False, "upscaler": "FSR 3", "upscalerGood": False, "fg": 2, "fgName": "FSR 3 Frame Generation"}
+
+
 # Tabela antiga (2022-2024, i9-12900K): 1080p Ultra, 1440p Ultra, 4K Ultra
 TOMS_LEGACY = {
     "GeForce RTX 3060 12GB": (72.3, 54.0, None),
@@ -212,6 +264,16 @@ def build_gpus():
         out.append(dict(id=slug(name), name=name, brand=brand(name), vram=vram, year=year,
                         fps={"1080": round(f1080, 1), "1440": round(f1440, 1), "2160": round(f2160, 1)},
                         source="toms-legado-convertido"))
+    for g in out:
+        f = features(g["name"])
+        g["features"] = f
+        if g["name"] in TOMS_RT_2026:
+            r = TOMS_RT_2026[g["name"]]
+            g["rt"] = {"1080": round(r[0], 1), "1440": round(r[1], 1), "2160": round(r[2], 1)}
+        elif f["rt"]:
+            k = next((v for key, v in RT_RATIO_FALLBACK.items() if key in g["name"]), 0.4)
+            g["rt"] = {res: round(v * k, 1) for res, v in g["fps"].items()}
+            g["rtEstimated"] = True
     out.sort(key=lambda g: -g["fps"]["1440"])
     meta = {"ratioLegacyToNew": [round(r, 3) if r else None for r in ratio],
             "typicalDrop1080to1440": round(d1440, 3), "typicalDrop1440to4K_8GB": round(d4k_8, 3),

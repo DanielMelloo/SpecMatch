@@ -61,6 +61,13 @@
           </label>
         </fieldset>
 
+        <fieldset class="field tech">
+          <legend>Tecnologias</legend>
+          <div class="tech__row"><span>Ray tracing</span><div class="seg seg--sm" id="play-rt"></div></div>
+          <div class="tech__row"><span>Upscaling <small>DLSS / FSR / XeSS</small></span><div class="seg seg--sm seg--2" id="play-up"></div></div>
+          <div class="tech__row"><span>Geração de quadros</span><div class="seg seg--sm" id="play-fg"></div></div>
+          <p class="tech__hint" id="play-tech-hint"></p>
+        </fieldset>
         <details class="field filters">
           <summary>Filtros</summary>
           <div class="filters__body">
@@ -89,6 +96,8 @@
             <input id="gpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu-list" aria-autocomplete="list" placeholder="Ex.: RTX 3060, RX 6600…">
             <ul id="gpu-list" role="listbox" class="combo__list" hidden></ul>
           </div>
+          <button type="button" class="link-btn" id="detect-gpu">Detectar minha placa de vídeo</button>
+          <p class="field__hint" id="detect-gpu-msg" hidden></p>
         </div>
 
         <div class="field">
@@ -97,6 +106,7 @@
             <input id="cpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu-list" aria-autocomplete="list" placeholder="Ex.: Ryzen 5 5600, i5-12400F…">
             <ul id="cpu-list" role="listbox" class="combo__list" hidden></ul>
           </div>
+          <p class="field__hint" id="cpu-hint" hidden></p>
         </div>
 
         <fieldset class="field">
@@ -112,6 +122,14 @@
         <fieldset class="field">
           <legend>Considerar bom a partir de</legend>
           <div class="seg seg--wrap" id="pc-fps"></div>
+        </fieldset>
+
+        <fieldset class="field tech">
+          <legend>Tecnologias</legend>
+          <div class="tech__row"><span>Ray tracing</span><div class="seg seg--sm" id="pc-rt"></div></div>
+          <div class="tech__row"><span>Upscaling <small>DLSS / FSR / XeSS</small></span><div class="seg seg--sm seg--2" id="pc-up"></div></div>
+          <div class="tech__row"><span>Geração de quadros</span><div class="seg seg--sm" id="pc-fg"></div></div>
+          <p class="tech__hint" id="pc-tech-hint"></p>
         </fieldset>
       </form>
 
@@ -129,7 +147,7 @@
 
   <footer class="foot wrap">
     <p>SpecMatch · por <a href="https://danielmello.tech">Daniel Mello</a> · <a href="https://github.com/DanielMelloo/SpecMatch">código no GitHub</a> · GPLv2</p>
-    <p class="muted">Estimativas para o jogo sem upscaling (DLSS/FSR) e sem geração de quadros. Cenas, patches e drivers mudam o resultado real.</p>
+    <p class="muted">Por padrão, as estimativas são sem ray tracing, upscaling e geração de quadros; ligue nas opções. Cenas, patches e drivers mudam o resultado real.</p>
   </footer>
 
   <noscript><p class="wrap">O SpecMatch precisa de JavaScript ativado.</p></noscript>
