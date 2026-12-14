@@ -1,0 +1,1042 @@
+{
+ "_sobre": "fps médio na suíte de jogos do Tom's Hardware (rasterização, Ultra). Gerado por tools/build_hardware.py",
+ "_conversao": {
+  "ratioLegacyToNew": [
+   0.855,
+   0.762,
+   0.59
+  ],
+  "typicalDrop1080to1440": 0.737,
+  "typicalDrop1440to4K_8GB": 0.408,
+  "typicalDrop1440to4K_10GBmais": 0.546
+ },
+ "gpus": [
+  {
+   "id": "rtx-5090",
+   "name": "GeForce RTX 5090",
+   "brand": "NVIDIA",
+   "vram": 32,
+   "year": 2025,
+   "fps": {
+    "1080": 203.8,
+    "1440": 167.3,
+    "2160": 110.8
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4090",
+   "name": "GeForce RTX 4090",
+   "brand": "NVIDIA",
+   "vram": 24,
+   "year": 2022,
+   "fps": {
+    "1080": 183.6,
+    "1440": 143.4,
+    "2160": 89.1
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5080",
+   "name": "GeForce RTX 5080",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 166.9,
+    "1440": 128.3,
+    "2160": 77.4
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-7900-xtx",
+   "name": "Radeon RX 7900 XTX",
+   "brand": "AMD",
+   "vram": 24,
+   "year": 2022,
+   "fps": {
+    "1080": 161.5,
+    "1440": 122.3,
+    "2160": 70.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4080-super",
+   "name": "GeForce RTX 4080 Super",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2024,
+   "fps": {
+    "1080": 158.9,
+    "1440": 118.6,
+    "2160": 69.4
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4080",
+   "name": "GeForce RTX 4080",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2022,
+   "fps": {
+    "1080": 157.3,
+    "1440": 117.5,
+    "2160": 67.5
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5070-ti",
+   "name": "GeForce RTX 5070 Ti",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 155.4,
+    "1440": 116.8,
+    "2160": 68.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-9070-xt",
+   "name": "Radeon RX 9070 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 156.6,
+    "1440": 116.5,
+    "2160": 65.8
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-7900-xt",
+   "name": "Radeon RX 7900 XT",
+   "brand": "AMD",
+   "vram": 20,
+   "year": 2022,
+   "fps": {
+    "1080": 145.4,
+    "1440": 108.0,
+    "2160": 59.8
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4070-ti-super",
+   "name": "GeForce RTX 4070 Ti Super",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2024,
+   "fps": {
+    "1080": 141.2,
+    "1440": 104.0,
+    "2160": 58.5
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-9070",
+   "name": "Radeon RX 9070",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 140.9,
+    "1440": 104.0,
+    "2160": 57.7
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3090-ti",
+   "name": "GeForce RTX 3090 Ti",
+   "brand": "NVIDIA",
+   "vram": 24,
+   "year": 2022,
+   "fps": {
+    "1080": 131.7,
+    "1440": 99.9,
+    "2160": 59.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4070-ti",
+   "name": "GeForce RTX 4070 Ti",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2023,
+   "fps": {
+    "1080": 135.1,
+    "1440": 97.9,
+    "2160": 53.9
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5070",
+   "name": "GeForce RTX 5070",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2025,
+   "fps": {
+    "1080": 132.6,
+    "1440": 96.4,
+    "2160": 54.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3090",
+   "name": "GeForce RTX 3090",
+   "brand": "NVIDIA",
+   "vram": 24,
+   "year": 2020,
+   "fps": {
+    "1080": 122.9,
+    "1440": 91.5,
+    "2160": 53.1
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4070-super",
+   "name": "GeForce RTX 4070 Super",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2024,
+   "fps": {
+    "1080": 126.7,
+    "1440": 91.2,
+    "2160": 49.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-6950-xt",
+   "name": "Radeon RX 6950 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2022,
+   "fps": {
+    "1080": 123.3,
+    "1440": 89.5,
+    "2160": 48.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3080-ti",
+   "name": "GeForce RTX 3080 Ti",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2021,
+   "fps": {
+    "1080": 119.6,
+    "1440": 89.1,
+    "2160": 51.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-9070-gre",
+   "name": "Radeon RX 9070 GRE",
+   "brand": "AMD",
+   "vram": 12,
+   "year": 2025,
+   "fps": {
+    "1080": 120.6,
+    "1440": 86.6,
+    "2160": 46.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-7800-xt",
+   "name": "Radeon RX 7800 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2023,
+   "fps": {
+    "1080": 118.4,
+    "1440": 84.7,
+    "2160": 45.1
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-6900-xt",
+   "name": "Radeon RX 6900 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2020,
+   "fps": {
+    "1080": 117.1,
+    "1440": 83.9,
+    "2160": 44.9
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3080",
+   "name": "GeForce RTX 3080",
+   "brand": "NVIDIA",
+   "vram": 10,
+   "year": 2020,
+   "fps": {
+    "1080": 111.6,
+    "1440": 82.0,
+    "2160": 43.9
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-6800-xt",
+   "name": "Radeon RX 6800 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2020,
+   "fps": {
+    "1080": 111.8,
+    "1440": 79.6,
+    "2160": 42.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4070",
+   "name": "GeForce RTX 4070",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2023,
+   "fps": {
+    "1080": 111.5,
+    "1440": 77.8,
+    "2160": 41.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5060-ti-16gb",
+   "name": "GeForce RTX 5060 Ti 16GB",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 105.2,
+    "1440": 73.4,
+    "2160": 40.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-7700-xt",
+   "name": "Radeon RX 7700 XT",
+   "brand": "AMD",
+   "vram": 12,
+   "year": 2023,
+   "fps": {
+    "1080": 102.9,
+    "1440": 72.7,
+    "2160": 38.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5060-ti-8gb",
+   "name": "GeForce RTX 5060 Ti 8GB",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "fps": {
+    "1080": 100.4,
+    "1440": 68.6,
+    "2160": 28.1
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-9060-xt-16gb",
+   "name": "Radeon RX 9060 XT 16GB",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2025,
+   "fps": {
+    "1080": 98.3,
+    "1440": 67.3,
+    "2160": 35.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3070-ti",
+   "name": "GeForce RTX 3070 Ti",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2021,
+   "fps": {
+    "1080": 94.6,
+    "1440": 66.9,
+    "2160": 26.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-9060-xt-8gb",
+   "name": "Radeon RX 9060 XT 8GB",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2025,
+   "fps": {
+    "1080": 93.2,
+    "1440": 62.5,
+    "2160": 29.7
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4060-ti-16gb",
+   "name": "GeForce RTX 4060 Ti 16GB",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2023,
+   "fps": {
+    "1080": 89.3,
+    "1440": 60.5,
+    "2160": 31.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5060",
+   "name": "GeForce RTX 5060",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "fps": {
+    "1080": 88.5,
+    "1440": 59.8,
+    "2160": 21.8
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-4060-ti-8gb",
+   "name": "GeForce RTX 4060 Ti 8GB",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2023,
+   "fps": {
+    "1080": 88.0,
+    "1440": 58.9,
+    "2160": 23.9
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3070",
+   "name": "GeForce RTX 3070",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2020,
+   "fps": {
+    "1080": 87.2,
+    "1440": 58.2,
+    "2160": 26.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-6750-xt",
+   "name": "Radeon RX 6750 XT",
+   "brand": "AMD",
+   "vram": 12,
+   "year": 2022,
+   "fps": {
+    "1080": 83.2,
+    "1440": 57.6,
+    "2160": 29.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-2080-ti",
+   "name": "GeForce RTX 2080 Ti",
+   "brand": "NVIDIA",
+   "vram": 11,
+   "year": 2018,
+   "fps": {
+    "1080": 82.3,
+    "1440": 57.6,
+    "2160": 25.7
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6700-xt",
+   "name": "Radeon RX 6700 XT",
+   "brand": "AMD",
+   "vram": 12,
+   "year": 2021,
+   "fps": {
+    "1080": 79.2,
+    "1440": 54.3,
+    "2160": 28.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3060-ti",
+   "name": "GeForce RTX 3060 Ti",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2020,
+   "fps": {
+    "1080": 74.2,
+    "1440": 51.0,
+    "2160": 19.4
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "arc-b580",
+   "name": "Intel Arc B580",
+   "brand": "Intel",
+   "vram": 12,
+   "year": 2024,
+   "fps": {
+    "1080": 71.5,
+    "1440": 50.7,
+    "2160": 27.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-2080-super",
+   "name": "GeForce RTX 2080 Super",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 73.5,
+    "1440": 50.3,
+    "2160": 21.7
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-7600-xt",
+   "name": "Radeon RX 7600 XT",
+   "brand": "AMD",
+   "vram": 16,
+   "year": 2024,
+   "fps": {
+    "1080": 77.3,
+    "1440": 50.2,
+    "2160": 25.5
+   },
+   "source": "toms-2026-ajustado"
+  },
+  {
+   "id": "rtx-4060",
+   "name": "GeForce RTX 4060",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2023,
+   "fps": {
+    "1080": 71.5,
+    "1440": 47.6,
+    "2160": 17.4
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "arc-a770-16gb",
+   "name": "Intel Arc A770 16GB",
+   "brand": "Intel",
+   "vram": 16,
+   "year": 2022,
+   "fps": {
+    "1080": 65.7,
+    "1440": 45.5,
+    "2160": 20.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-7600",
+   "name": "Radeon RX 7600",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2023,
+   "fps": {
+    "1080": 69.9,
+    "1440": 45.4,
+    "2160": 18.4
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-5050",
+   "name": "GeForce RTX 5050",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "fps": {
+    "1080": 69.3,
+    "1440": 45.2,
+    "2160": 17.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-2070-super",
+   "name": "GeForce RTX 2070 Super",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 66.2,
+    "1440": 44.5,
+    "2160": 18.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "arc-b570",
+   "name": "Intel Arc B570",
+   "brand": "Intel",
+   "vram": 10,
+   "year": 2025,
+   "fps": {
+    "1080": 63.5,
+    "1440": 44.3,
+    "2160": 19.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-3060-12gb",
+   "name": "GeForce RTX 3060 12GB",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2021,
+   "fps": {
+    "1080": 61.5,
+    "1440": 41.9,
+    "2160": 22.2
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "arc-a750",
+   "name": "Intel Arc A750",
+   "brand": "Intel",
+   "vram": 8,
+   "year": 2022,
+   "fps": {
+    "1080": 60.5,
+    "1440": 40.9,
+    "2160": 18.4
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6600-xt",
+   "name": "Radeon RX 6600 XT",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2021,
+   "fps": {
+    "1080": 62.7,
+    "1440": 40.7,
+    "2160": 17.3
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rx-5700-xt",
+   "name": "Radeon RX 5700 XT",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 62.7,
+    "1440": 40.4,
+    "2160": 17.3
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rtx-2070",
+   "name": "GeForce RTX 2070",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2018,
+   "fps": {
+    "1080": 59.7,
+    "1440": 39.4,
+    "2160": 16.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1080-ti",
+   "name": "GeForce GTX 1080 Ti",
+   "brand": "NVIDIA",
+   "vram": 11,
+   "year": 2017,
+   "fps": {
+    "1080": 56.8,
+    "1440": 38.2,
+    "2160": 17.4
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6650-xt",
+   "name": "Radeon RX 6650 XT",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2022,
+   "fps": {
+    "1080": 64.3,
+    "1440": 38.0,
+    "2160": 19.0
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "rtx-2060-super",
+   "name": "GeForce RTX 2060 Super",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 56.0,
+    "1440": 36.8,
+    "2160": 15.0
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-5700",
+   "name": "Radeon RX 5700",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 55.1,
+    "1440": 35.6,
+    "2160": 14.5
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6600",
+   "name": "Radeon RX 6600",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2021,
+   "fps": {
+    "1080": 51.9,
+    "1440": 33.7,
+    "2160": 14.5
+   },
+   "source": "toms-2026-ajustado"
+  },
+  {
+   "id": "rx-5600-xt",
+   "name": "Radeon RX 5600 XT",
+   "brand": "AMD",
+   "vram": 6,
+   "year": 2020,
+   "fps": {
+    "1080": 49.4,
+    "1440": 32.0,
+    "2160": 11.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-vega-64",
+   "name": "Radeon RX Vega 64",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2017,
+   "fps": {
+    "1080": 48.5,
+    "1440": 31.7,
+    "2160": 13.9
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rtx-2060",
+   "name": "GeForce RTX 2060",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "fps": {
+    "1080": 47.5,
+    "1440": 30.5,
+    "2160": 10.6
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1080",
+   "name": "GeForce GTX 1080",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2016,
+   "fps": {
+    "1080": 45.3,
+    "1440": 30.0,
+    "2160": 12.2
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rtx-3050",
+   "name": "GeForce RTX 3050",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2022,
+   "fps": {
+    "1080": 44.6,
+    "1440": 29.8,
+    "2160": 12.6
+   },
+   "source": "toms-2026"
+  },
+  {
+   "id": "gtx-1070-ti",
+   "name": "GeForce GTX 1070 Ti",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2017,
+   "fps": {
+    "1080": 43.7,
+    "1440": 28.9,
+    "2160": 11.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-vega-56",
+   "name": "Radeon RX Vega 56",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2017,
+   "fps": {
+    "1080": 43.3,
+    "1440": 28.2,
+    "2160": 11.5
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1660-super",
+   "name": "GeForce GTX 1660 Super",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "fps": {
+    "1080": 40.0,
+    "1440": 25.4,
+    "2160": 8.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1660-ti",
+   "name": "GeForce GTX 1660 Ti",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "fps": {
+    "1080": 39.8,
+    "1440": 25.4,
+    "2160": 8.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1070",
+   "name": "GeForce GTX 1070",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2016,
+   "fps": {
+    "1080": 38.2,
+    "1440": 25.2,
+    "2160": 10.3
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1660",
+   "name": "GeForce GTX 1660",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "fps": {
+    "1080": 36.4,
+    "1440": 23.1,
+    "2160": 8.0
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-590",
+   "name": "Radeon RX 590",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2018,
+   "fps": {
+    "1080": 33.6,
+    "1440": 22.1,
+    "2160": 9.0
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-5500-xt-8gb",
+   "name": "Radeon RX 5500 XT 8GB",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2019,
+   "fps": {
+    "1080": 33.9,
+    "1440": 21.5,
+    "2160": 8.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-580-8gb",
+   "name": "Radeon RX 580 8GB",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2017,
+   "fps": {
+    "1080": 30.2,
+    "1440": 19.8,
+    "2160": 8.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1060-6gb",
+   "name": "GeForce GTX 1060 6GB",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2016,
+   "fps": {
+    "1080": 27.4,
+    "1440": 17.5,
+    "2160": 6.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1650-super",
+   "name": "GeForce GTX 1650 Super",
+   "brand": "NVIDIA",
+   "vram": 4,
+   "year": 2019,
+   "fps": {
+    "1080": 29.0,
+    "1440": 16.1,
+    "2160": 3.9
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1650",
+   "name": "GeForce GTX 1650",
+   "brand": "NVIDIA",
+   "vram": 4,
+   "year": 2019,
+   "fps": {
+    "1080": 24.6,
+    "1440": 15.4,
+    "2160": 3.8
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-570-4gb",
+   "name": "Radeon RX 570 4GB",
+   "brand": "AMD",
+   "vram": 4,
+   "year": 2017,
+   "fps": {
+    "1080": 24.0,
+    "1440": 15.2,
+    "2160": 3.7
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "arc-a380",
+   "name": "Intel Arc A380",
+   "brand": "Intel",
+   "vram": 6,
+   "year": 2022,
+   "fps": {
+    "1080": 24.3,
+    "1440": 14.8,
+    "2160": 5.1
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6500-xt",
+   "name": "Radeon RX 6500 XT",
+   "brand": "AMD",
+   "vram": 4,
+   "year": 2022,
+   "fps": {
+    "1080": 26.2,
+    "1440": 13.7,
+    "2160": 3.4
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "rx-6400",
+   "name": "Radeon RX 6400",
+   "brand": "AMD",
+   "vram": 4,
+   "year": 2022,
+   "fps": {
+    "1080": 20.6,
+    "1440": 12.9,
+    "2160": 3.2
+   },
+   "source": "toms-legado-convertido"
+  },
+  {
+   "id": "gtx-1050-ti",
+   "name": "GeForce GTX 1050 Ti",
+   "brand": "NVIDIA",
+   "vram": 4,
+   "year": 2016,
+   "fps": {
+    "1080": 16.9,
+    "1440": 10.6,
+    "2160": 2.6
+   },
+   "source": "toms-legado-convertido"
+  }
+ ]
+}
