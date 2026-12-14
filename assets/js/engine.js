@@ -10,9 +10,11 @@
 //   faz 157 fps num jogo e 111 fps na média da suíte, o jogo pesa 1,41×.
 // • Upscaling (DLSS/FSR/XeSS): o jogo renderiza numa resolução interna menor
 //   (Qualidade = 66,7% por eixo) e paga um pequeno custo para reconstruir a imagem.
+//   Só vale quando o jogo E a placa têm uma tecnologia em comum.
 // • Ray tracing: aplica a perda média de cada placa na suíte de RT do Tom's.
-// • Limite do processador (CPU): fps máximo que o jogo entrega com o CPU mais
-//   rápido (cpuCap) × índice de jogos do processador (9850X3D = 100).
+// • Limite do processador (CPU): fps máximo do jogo com o CPU mais rápido
+//   × índice de jogos do processador (9850X3D = 100). Quando há medições de
+//   processador para o jogo, o teto e o ajuste para X3D vêm delas.
 //
 // Funções puras, sem DOM: rodam no navegador e no Node (testes).
 
@@ -40,14 +42,20 @@ export const FRAMEGEN = [
   { id: 4, label: "4× (RTX 50)", mult: 3.1 },
 ];
 export const DEFAULT_QUALITY = { low: 2.0, medium: 1.55, high: 1.25, ultra: 1 };
+// Margem de erro típica (fração) por nível de confiança, calibrada pela validação cruzada
+// em tests/engine.test.mjs. "medida" = a placa foi medida neste jogo.
+// Valores = percentil 75 do erro: a faixa cobre cerca de 3 em cada 4 casos.
+export const ERROR_BAND = { medida: 0.11, alta: 0.15, "média": 0.18, baixa: 0.25 };
 const Q_ORDER = ["low", "medium", "high", "ultra"];
 const UPSCALE_COST = 0.9; // custo de reconstruir a imagem (DLSS/FSR/XeSS)
 const FG_COST = 0.9; // a geração de quadros também consome um pouco da placa
+const RT_CPU_COST = 0.85; // ray tracing também pesa no processador
 const RES_BY_ID = Object.fromEntries(RESOLUTIONS.map((r) => [r.id, r]));
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const L = Math.log;
 const wGeomean = (xs) => Math.exp(xs.reduce((s, x) => s + L(x.v) * x.w, 0) / xs.reduce((s, x) => s + x.w, 0));
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 /** Interpola em log-log uma curva fps×pixels a partir de pontos conhecidos. */
 function curveAt(points, px) {
@@ -66,6 +74,41 @@ function curveAt(points, px) {
   const a = points.at(-2), b = points.at(-1);
   const k = clamp(L(a.fps / b.fps) / L(b.px / a.px), 0.25, 1.2);
   return b.fps * Math.pow(b.px / px, k);
+}
+
+/** Tecnologias que o jogo oferece. Sem informação, usa o padrão da época de lançamento. */
+export function gameTech(game) {
+  const t = game.tech || {};
+  const y = game.year;
+  return {
+    up: t.up === false ? [] : (t.up ?? (y >= 2020 ? ["dlss", "fsr", "xess"] : ["fsr"])),
+    fg: t.fg === false ? [] : (t.fg ?? (y >= 2023 ? ["dlss", "fsr"] : [])),
+    fsr4: t.fsr4 ?? y >= 2024, // FSR 4 entra em jogos com FSR 3.1 (mais comuns a partir de 2024)
+  };
+}
+
+/** Upscaler que uma placa usa num jogo (a melhor tecnologia em comum), ou null. */
+export function upscalerFor(gpu, game) {
+  const t = gameTech(game);
+  const n = gpu.name;
+  if (/RTX/.test(n) && t.up.includes("dlss")) return { name: "DLSS 4", good: true };
+  if (/RX 90/.test(n) && t.up.includes("fsr") && t.fsr4) return { name: "FSR 4", good: true };
+  if (/Arc/.test(n) && t.up.includes("xess")) return { name: "XeSS", good: true };
+  if (t.up.includes("fsr")) return { name: "FSR 3", good: false };
+  if (t.up.includes("xess")) return { name: "XeSS (DP4a)", good: false };
+  return null;
+}
+
+/** Geração de quadros que uma placa usa num jogo no nível pedido (2 ou 4), ou null. */
+export function framegenFor(gpu, game, level) {
+  if (!level) return null;
+  const t = gameTech(game);
+  const n = gpu.name;
+  if (level === 4) return /RTX 50/.test(n) && t.fg.includes("dlss") ? { name: "DLSS Multi Frame Generation" } : null;
+  if (/RTX (40|50)/.test(n) && t.fg.includes("dlss")) return { name: "DLSS Frame Generation" };
+  if (/Arc/.test(n) && t.fg.includes("xess")) return { name: "XeSS Frame Generation" };
+  if (t.fg.includes("fsr") && (gpu.features?.fg ?? 0) >= 2) return { name: /RX 90/.test(n) ? "FSR Frame Generation" : "FSR 3 Frame Generation" };
+  return null;
 }
 
 export function createEngine({ gpus, cpus, games }) {
@@ -110,6 +153,34 @@ export function createEngine({ gpus, cpus, games }) {
     return pts;
   }
 
+  /**
+   * Teto de fps do processador. Com medições de CPU no jogo (cpuRefs), usa a
+   * mediana de fps ÷ índice e calcula à parte o ganho dos X3D (cache extra).
+   */
+  function fitCpu(game, refs = game.cpuRefs || []) {
+    const fit = (list) => {
+      const rows = list.map((r) => {
+        const cpu = cpuById.get(r.cpu);
+        if (!cpu) throw new Error(`Jogo ${game.id}: processador desconhecido "${r.cpu}"`);
+        return { cpu, k: r.fps / (cpu.score / 100) };
+      });
+      const plain = rows.filter((r) => !r.cpu.x3d).map((r) => r.k);
+      const x3d = rows.filter((r) => r.cpu.x3d).map((r) => r.k);
+      if (!rows.length) return null;
+      const cap = plain.length >= 2 ? median(plain) : median(rows.map((r) => r.k));
+      const bonus = plain.length >= 2 && x3d.length ? median(x3d) / cap : null;
+      return { cap, x3d: bonus };
+    };
+    const raster = fit(refs.filter((r) => !r.rt));
+    const rt = fit(refs.filter((r) => r.rt));
+    return {
+      cap: raster?.cap ?? game.cpuCap,
+      capRt: rt?.cap ?? (raster?.cap ?? game.cpuCap) * RT_CPU_COST,
+      x3d: raster?.x3d ?? rt?.x3d ?? game.cpuX3D ?? 1,
+      measured: !!(raster || rt),
+    };
+  }
+
   function prepare(game) {
     if (prepared.has(game.id)) return prepared.get(game.id);
     const pts = pointsOf(game);
@@ -149,7 +220,6 @@ export function createEngine({ gpus, cpus, games }) {
     }
     const factor = {};
     for (const r of RESOLUTIONS) if (buckets[r.id].length) factor[r.id] = wGeomean(buckets[r.id]);
-    // preenche resoluções sem dado interpolando entre as vizinhas
     const ids = RESOLUTIONS.map((r) => r.id);
     for (let i = 1; i < ids.length; i++) {
       if (factor[ids[i]] != null) continue;
@@ -160,10 +230,12 @@ export function createEngine({ gpus, cpus, games }) {
         factor[ids[i]] = Math.exp(L(factor[ids[lo]]) + t * (L(factor[ids[hi]]) - L(factor[ids[lo]])));
       } else factor[ids[i]] = factor[ids[lo >= 0 ? lo : hi]];
     }
-    // 720p: na prática o jogo pesa como em 1080p, a não ser que haja medição
     if (factor["720"] == null) factor["720"] = factor["1080"];
 
-    const p = { game, quality, factor, points: pts, gpusMeasured: new Set(pts.map((x) => x.gpu.id)).size };
+    const p = {
+      game, quality, factor, points: pts, cpu: fitCpu(game),
+      measuredGpus: new Set(pts.map((x) => x.gpu.id)),
+    };
     prepared.set(game.id, p);
     return p;
   }
@@ -177,9 +249,19 @@ export function createEngine({ gpus, cpus, games }) {
 
   const rtMode = (game) => game.rt ?? "optional"; // "optional" | "always" (já embutido nas medições) | "none"
 
+  /** Remove opções que o jogo não oferece (ex.: Valorant não tem geração de quadros). */
+  function effectiveOpts(game, opts = {}) {
+    const t = gameTech(game);
+    return {
+      up: t.up.length ? (opts.up || "off") : "off",
+      rt: !!opts.rt && rtMode(game) === "optional",
+      fg: t.fg.length ? (opts.fg || 0) : 0,
+    };
+  }
+
   /**
-   * Limite de fps imposto pela placa. opts: { up: "off"|"q"|"b"|"p", rt: bool }.
-   * Retorna null se a placa não suporta o pedido (ex.: ray tracing sem hardware).
+   * Limite de fps imposto pela placa (sem geração de quadros). opts: { up, rt }.
+   * Retorna null se a placa não suporta o pedido.
    */
   function gpuFps(gpu, game, res, q, opts = {}) {
     const p = prepare(game);
@@ -192,7 +274,6 @@ export function createEngine({ gpus, cpus, games }) {
       if (k == null) return null;
       v *= k;
     } else if (rtMode(game) === "always" && !gpu.features?.rt) return null;
-    // Resolução maior nunca rende mais que a anterior
     const i = RESOLUTIONS.findIndex((r) => r.id === res);
     if (i > 0) {
       const prev = gpuFps(gpu, game, RESOLUTIONS[i - 1].id, q, opts);
@@ -201,98 +282,136 @@ export function createEngine({ gpus, cpus, games }) {
     return v;
   }
 
-  function cpuFps(cpu, game) {
-    return game.cpuCap * (cpu.score / 100);
+  function cpuFps(cpu, game, opts = {}) {
+    const c = prepare(game).cpu;
+    const cap = opts.rt && rtMode(game) === "optional" ? c.capRt : c.cap;
+    return cap * (cpu.score / 100) * (cpu.x3d ? c.x3d : 1);
   }
 
-  function vramWarning(gpu, res, q, opts = {}) {
-    const heavy = q === "high" || q === "ultra" || opts.rt;
-    if (gpu.vram <= 4 && (heavy || res === "1440" || res === "2160")) return true;
-    if (gpu.vram <= 6 && heavy && (res === "1440" || res === "2160")) return true;
-    if (gpu.vram <= 8 && res === "2160" && heavy) return true;
-    if (gpu.vram <= 8 && opts.rt && res === "1440" && q === "ultra") return true;
-    return false;
+  /** Memória de vídeo que o jogo pede (GB) nessas condições. Aproximação. */
+  function vramNeed(game, res, q, opts = {}) {
+    const base = game.vram ?? (game.esports ? 3 : game.year >= 2023 ? 6.5 : game.year >= 2020 ? 5 : 4);
+    const byRes = { 720: -1, 1080: 0, 1440: 1, 2160: 2.5 }[res];
+    const byQ = { low: -2.5, medium: -1.5, high: -0.7, ultra: 0 }[q];
+    const up = opts.up && opts.up !== "off" ? -0.5 : 0;
+    const rt = opts.rt ? 1.2 : 0;
+    return Math.max(2, base + byRes + byQ + up + rt);
+  }
+  function vramWarning(gpu, res, q, opts = {}, game = null) {
+    // tolerância de 0,25 GB: o jogo costuma se ajustar a pouca falta de memória
+    if (game) return gpu.vram < vramNeed(game, res, q, opts) - 0.25;
+    // sem jogo: regra genérica (jogo AAA atual)
+    return gpu.vram < vramNeed({ year: 2025 }, res, q, opts);
   }
 
-  /** Motivo pelo qual a placa não atende às opções pedidas (ou null). */
+  /** Motivo pelo qual a placa não atende às opções pedidas neste jogo (ou null). */
   function unsupported(gpu, game, opts = {}) {
+    opts = effectiveOpts(game, opts);
     if (game.unsupportedGpus?.includes(gpu.id)) return "não roda este jogo";
-    if ((opts.rt && rtMode(game) === "optional" || rtMode(game) === "always") && !gpu.features?.rt) return "sem ray tracing";
-    if (opts.fg && (gpu.features?.fg ?? 0) < opts.fg) return `sem geração de quadros ${opts.fg}×`;
+    if ((opts.rt || rtMode(game) === "always") && !gpu.features?.rt) return "sem ray tracing";
+    if (opts.up !== "off" && !upscalerFor(gpu, game)) return "sem upscaling neste jogo";
+    if (opts.fg && !framegenFor(gpu, game, opts.fg)) return opts.fg === 4 ? "sem geração 4× neste jogo" : "sem geração de quadros neste jogo";
     return null;
   }
 
-  /** Remove opções que o jogo não oferece (ex.: Valorant não tem geração de quadros). */
-  function effectiveOpts(game, opts = {}) {
-    return {
-      up: game.tech?.up === false ? "off" : (opts.up || "off"),
-      rt: !!opts.rt && rtMode(game) === "optional",
-      fg: game.tech?.fg === false ? 0 : (opts.fg || 0),
-    };
+  /** Margem de erro (fração) da estimativa. */
+  function errorBand(gpu, game, opts = {}) {
+    const p = prepare(game);
+    let e = gpu && p.measuredGpus.has(gpu.id) ? ERROR_BAND.medida : (ERROR_BAND[game.confidence] ?? ERROR_BAND.baixa);
+    if (gpu?.laptop) e += 0.12; // notebooks variam muito com o TGP
+    if (opts.rt) e += 0.1;
+    if (opts.up && opts.up !== "off") e += 0.03;
+    if (opts.fg) e += 0.05;
+    return e;
   }
 
   /** Estimativa completa para um par CPU + GPU. */
   function estimate({ gpu, cpu, game, res, q, opts = {} }) {
     opts = effectiveOpts(game, opts);
     const why = gpu ? unsupported(gpu, game, opts) : null;
-    if (why) return { fps: 0, base: 0, gpuFps: 0, cpuFps: cpu ? cpuFps(cpu, game) : Infinity, limiter: "gpu", unsupported: why };
-    const fg = FRAMEGEN.find((f) => f.id === (opts.fg || 0));
+    if (why) return { fps: 0, base: 0, gpuFps: 0, cpuFps: cpu ? cpuFps(cpu, game, opts) : Infinity, limiter: "gpu", unsupported: why, lo: 0, hi: 0 };
+    const fg = FRAMEGEN.find((f) => f.id === opts.fg);
     let g = gpu ? gpuFps(gpu, game, res, q, opts) : Infinity;
     if (fg.id) g *= FG_COST;
-    const c = cpu ? cpuFps(cpu, game) : Infinity;
+    const c = cpu ? cpuFps(cpu, game, opts) : Infinity;
     const cap = game.fpsCap ?? Infinity;
     const base = Math.min(g, c, cap);
     const limiter = base === cap && cap < Math.min(g, c) ? "cap" : g <= c ? "gpu" : "cpu";
+    const e = limiter === "cap" ? 0 : errorBand(gpu, game, opts);
+    const fps = base * fg.mult;
     return {
-      fps: base * fg.mult, base, gpuFps: g, cpuFps: c, limiter, fg: fg.id,
+      fps, base, gpuFps: g, cpuFps: c, limiter, fg: fg.id, opts,
+      lo: fps * (1 - e), hi: Math.min(fps * (1 + e), cap * fg.mult),
+      upscaler: gpu && opts.up !== "off" ? upscalerFor(gpu, game) : null,
+      framegen: gpu && fg.id ? framegenFor(gpu, game, fg.id) : null,
       lowBase: fg.id > 0 && base < 50,
-      vramWarning: gpu ? vramWarning(gpu, res, q, opts) : false,
+      vramWarning: gpu ? vramWarning(gpu, res, q, opts, game) : false,
+      vramNeed: vramNeed(game, res, q, opts),
     };
   }
 
   /**
-   * Recomenda placas e processadores para atingir `target` fps (exibidos).
-   * Devolve as listas completas (da mais fraca para a mais forte) e três
-   * combinações: mínima, equilibrada (+20% de folga) e com folga (+50%).
+   * Recomenda placas e processadores para vários jogos ao mesmo tempo
+   * (entries = [{ game, res, q, target }]); serve também para um jogo só.
+   * Para cada componente calcula a "folga": o menor (fps ÷ meta) entre os jogos,
+   * já respeitando a trava de fps de cada jogo.
    */
-  function recommend({ game, res, q, target, opts = {}, gpuFilter = () => true, cpuFilter = () => true }) {
-    opts = effectiveOpts(game, opts);
-    const p = prepare(game);
-    const fg = FRAMEGEN.find((f) => f.id === (opts.fg || 0));
-    const cap = game.fpsCap ?? Infinity;
+  function recommendMulti({ entries, opts: rawOpts = {}, gpuFilter = () => true, cpuFilter = () => true }) {
+    const E = entries.map((e) => {
+      const opts = effectiveOpts(e.game, rawOpts);
+      const mult = FRAMEGEN.find((f) => f.id === opts.fg).mult;
+      const capD = (e.game.fpsCap ?? Infinity) * mult; // trava em fps exibidos
+      return { ...e, opts, mult, capD, goal: Math.min(e.target, capD) };
+    });
+    // Meta efetiva com folga h, sem passar da trava do jogo
+    const need = (e, h) => Math.min(e.target * h, e.capD);
+
     const all = gpus.filter(gpuFilter);
-    const excluded = all.filter((g) => unsupported(g, game, opts));
-    const gList = all.filter((g) => !unsupported(g, game, opts))
-      .map((gpu) => {
-        const base = gpuFps(gpu, game, res, q, opts) * (fg.id ? FG_COST : 1);
-        return { gpu, fps: base * fg.mult, base, vramWarning: vramWarning(gpu, res, q, opts), goodUpscaler: !!gpu.features?.upscalerGood };
-      })
-      .sort((a, b) => a.fps - b.fps);
-    const cList = cpus.filter(cpuFilter)
-      .map((cpu) => ({ cpu, fps: cpuFps(cpu, game) * fg.mult, base: cpuFps(cpu, game) }))
-      .sort((a, b) => a.fps - b.fps);
+    const excluded = all.filter((g) => E.some((e) => unsupported(g, e.game, e.opts)));
+    const gList = all.filter((g) => !excluded.includes(g)).map((gpu) => {
+      const raw = E.map((e) => gpuFps(gpu, e.game, e.res, e.q, e.opts) * (e.opts.fg ? FG_COST : 1) * e.mult);
+      const per = raw.map((v, i) => Math.min(v, E[i].capD));
+      return {
+        gpu, per, rawRatio: Math.min(...raw.map((v, i) => v / E[i].goal)),
+        fps: per[0], // um jogo só: fps exibido
+        ratio: Math.min(...per.map((v, i) => v / E[i].goal)),
+        worst: per.reduce((w, v, i) => (v / E[i].goal < per[w] / E[w].goal ? i : w), 0),
+        vramWarning: E.some((e) => vramWarning(gpu, e.res, e.q, e.opts, e.game)),
+        goodUpscaler: E.every((e) => e.opts.up === "off" || upscalerFor(gpu, e.game)?.good),
+      };
+    }).sort((a, b) => a.ratio - b.ratio || a.rawRatio - b.rawRatio); // empate (trava do jogo): o mais fraco primeiro
+    const cList = cpus.filter(cpuFilter).map((cpu) => {
+      const raw = E.map((e) => cpuFps(cpu, e.game, e.opts) * e.mult);
+      const per = raw.map((v, i) => Math.min(v, E[i].capD));
+      return {
+        cpu, per, fps: per[0], rawRatio: Math.min(...raw.map((v, i) => v / E[i].goal)),
+        ratio: Math.min(...per.map((v, i) => v / E[i].goal)),
+        worst: per.reduce((w, v, i) => (v / E[i].goal < per[w] / E[w].goal ? i : w), 0),
+      };
+    }).sort((a, b) => a.ratio - b.ratio || a.rawRatio - b.rawRatio);
 
-    const reachable = Math.min(cap * fg.mult, gList.at(-1)?.fps ?? 0, cList.at(-1)?.fps ?? 0);
-    const wantsGoodUp = opts.up && opts.up !== "off";
-    const pick = (list, need, strict = true) =>
-      list.find((x) => x.fps >= need && !x.vramWarning && (!wantsGoodUp || !strict || x.goodUpscaler !== false)) ??
-      list.find((x) => x.fps >= need && !x.vramWarning) ??
-      list.find((x) => x.fps >= need) ?? null;
+    const meets = (x, h) => x.per.every((v, i) => v >= need(E[i], h) * 0.999);
+    const wantsGoodUp = E.some((e) => e.opts.up !== "off");
+    const pick = (list, ok, strict = true) =>
+      list.find((x) => ok(x) && !x.vramWarning && (!wantsGoodUp || !strict || x.goodUpscaler)) ??
+      list.find((x) => ok(x) && !x.vramWarning) ??
+      list.find((x) => ok(x)) ?? null;
 
-    // pairing: quanto do potencial da placa o processador deve acompanhar
     const tiers = [
       { id: "min", label: "Mínimo", headroom: 1, pairing: 0 },
       { id: "bal", label: "Equilibrado", headroom: 1.2, pairing: 0.85 },
       { id: "top", label: "Com folga", headroom: 1.5, pairing: 1 },
     ].map((t) => {
-      const need = target * t.headroom;
-      const g = pick(gList, need, t.id !== "min");
-      // Acima do mínimo, evita processadores de 4 núcleos: a média de fps até
-      // passa, mas as quedas (1% low) costumam incomodar.
+      const g = pick(gList, (x) => meets(x, t.headroom), t.id !== "min");
+      if (!g) return { ...t, gpu: null, cpu: null };
+      // Acima do mínimo, evita processadores de 4 núcleos (quedas de fps incomodam)
       const pool = t.pairing ? cList.filter((x) => parseInt(x.cpu.cores, 10) >= 6) : cList;
-      const c = g && (pick(pool, Math.max(need, Math.min(g.fps, cap * fg.mult) * t.pairing)) ?? pick(pool, need) ?? pick(cList, need));
-      if (!g || !c) return { ...t, gpu: null, cpu: null };
-      return { ...t, gpu: g.gpu, cpu: c.cpu, est: estimate({ gpu: g.gpu, cpu: c.cpu, game, res, q, opts }) };
+      // o processador deve acompanhar (pairing ×) o que a placa entrega, sem passar da trava
+      const okC = (x) => x.per.every((v, i) => v >= Math.max(need(E[i], t.headroom), Math.min(g.per[i], E[i].capD) * t.pairing) * 0.999);
+      const c = pick(pool, okC) ?? pick(pool, (x) => meets(x, t.headroom)) ?? pick(cList, (x) => meets(x, t.headroom));
+      if (!c) return { ...t, gpu: null, cpu: null };
+      const est = E.map((e) => estimate({ gpu: g.gpu, cpu: c.cpu, game: e.game, res: e.res, q: e.q, opts: e.opts }));
+      return { ...t, gpu: g.gpu, cpu: c.cpu, est: est[0], ests: est };
     });
     const seen = new Set();
     const uniqueTiers = tiers.filter((t) => {
@@ -303,11 +422,25 @@ export function createEngine({ gpus, cpus, games }) {
       return true;
     });
 
-    return { opts, prepared: p, target, capped: target > cap * fg.mult, reachable, gpus: gList, cpus: cList, excluded, tiers: uniqueTiers };
+    const bestG = gList.at(-1), bestC = cList.at(-1);
+    return {
+      entries: E, opts: E[0]?.opts,
+      capped: E.some((e) => e.target > e.capD),
+      reachable: E.map((e, i) => Math.min(e.capD, bestG?.per[i] ?? 0, bestC?.per[i] ?? 0)),
+      gpus: gList, cpus: cList, excluded, tiers: uniqueTiers,
+    };
+  }
+
+  /** Atalho para um jogo só (mantém o formato antigo: reachable é número). */
+  function recommend({ game, res, q, target, opts = {}, gpuFilter, cpuFilter }) {
+    const r = recommendMulti({ entries: [{ game, res, q, target }], opts, gpuFilter, cpuFilter });
+    return { ...r, target, reachable: r.reachable[0], prepared: prepare(game) };
   }
 
   return {
     gpus, cpus, games, gpuById, cpuById,
-    suite, suitePx, rtRatio, effectiveOpts, prepare, gpuFps, cpuFps, estimate, recommend, vramWarning, unsupported, rtMode,
+    suite, suitePx, rtRatio, effectiveOpts, prepare, fitCpu, gpuFps, cpuFps, estimate, recommend, recommendMulti,
+    vramWarning, vramNeed, unsupported, rtMode, errorBand,
+    upscalerFor, framegenFor, gameTech,
   };
 }

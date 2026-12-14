@@ -1,32 +1,12 @@
 name: Testes
 
-# Roda a cada push e pull request. Se os dados ou o motor quebrarem,
-# o commit fica marcado em vermelho no GitHub antes de ir para o ar.
+# Roda em pull requests e em branches que não são a main.
+# Na main, quem testa (e só publica se passar) é o workflow "Publicar".
 on:
-  push:
   pull_request:
+  push:
+    branches-ignore: [main]
 
 jobs:
   testes:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Dados de hardware estão atualizados
-        run: |
-          python3 tools/build_hardware.py
-          git diff --exit-code data/gpus.json data/cpus.json || {
-            echo "::error::data/gpus.json ou data/cpus.json não batem com tools/build_hardware.py. Rode 'python3 tools/build_hardware.py' e faça commit do resultado."
-            exit 1
-          }
-
-      - name: Testes do motor e da precisão
-        run: node --test tests/*.test.mjs
+    uses: ./.github/workflows/checks.yml

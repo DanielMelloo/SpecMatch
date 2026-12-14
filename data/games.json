@@ -72,6 +72,14 @@
   "ts-5070": {
    "nome": "TechSpot — GeForce RTX 5070 Review",
    "url": "https://www.techspot.com/review/2960-nvidia-geforce-rtx-5070/"
+  },
+  "adr-250k": {
+   "nome": "Adrenaline — Review Core Ultra 5 250K Plus (testes de processador, gráficos em benchmarks.com.br)",
+   "url": "https://www.adrenaline.com.br/analise/processador/review-intel-core-ultra-5-250k-plus-muitos-acertos-mas-na-hora-errada/"
+  },
+  "ts-9850x3d": {
+   "nome": "TechSpot — Ryzen 7 9850X3D Review",
+   "url": "https://www.techspot.com/review/3082-amd-ryzen-7-9850x3d/"
   }
  },
  "games": [
@@ -93,7 +101,8 @@
     "nbc-cs2",
     "adr-5060",
     "adr-9070gre",
-    "ts-5070-9070xt"
+    "ts-5070-9070xt",
+    "ts-9850x3d"
    ],
    "refs": [
     {
@@ -474,7 +483,9 @@
    "tech": {
     "up": false,
     "fg": false
-   }
+   },
+   "cpuX3D": 1.17,
+   "vram": 3
   },
   {
    "id": "fortnite",
@@ -522,8 +533,14 @@
    ],
    "rt": "none",
    "tech": {
+    "up": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
     "fg": false
-   }
+   },
+   "vram": 5
   },
   {
    "id": "arc-raiders",
@@ -617,7 +634,8 @@
       22.3
      ]
     }
-   ]
+   ],
+   "vram": 6
   },
   {
    "id": "battlefield-6",
@@ -679,7 +697,8 @@
       }
      ]
     }
-   ]
+   ],
+   "vram": 7
   },
   {
    "id": "call-of-duty-black-ops-6",
@@ -698,7 +717,8 @@
    "src": [
     "nbc-4070",
     "nbc-5070",
-    "adr-5060"
+    "adr-5060",
+    "adr-250k"
    ],
    "refs": [
     {
@@ -963,6 +983,68 @@
       }
      ]
     }
+   ],
+   "cpuRefs": [
+    {
+     "cpu": "ryzen-7-9800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 279
+    },
+    {
+     "cpu": "ryzen-7-7800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 243
+    },
+    {
+     "cpu": "core-i5-14600k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 239
+    },
+    {
+     "cpu": "core-ultra-7-270k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 236
+    },
+    {
+     "cpu": "ryzen-5-9600x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 222
+    },
+    {
+     "cpu": "ryzen-7-9700x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 216
+    },
+    {
+     "cpu": "core-ultra-9-285k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 216
+    },
+    {
+     "cpu": "core-ultra-5-245k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 207
+    },
+    {
+     "cpu": "core-ultra-5-250k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 203
+    },
+    {
+     "cpu": "core-ultra-7-265k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 201
+    }
    ]
   },
   {
@@ -1037,7 +1119,8 @@
    "tech": {
     "up": false,
     "fg": false
-   }
+   },
+   "vram": 3
   },
   {
    "id": "helldivers-2",
@@ -1127,7 +1210,8 @@
    "tech": {
     "up": false,
     "fg": false
-   }
+   },
+   "vram": 4
   },
   {
    "id": "red-dead-redemption-2",
@@ -1145,7 +1229,8 @@
     "nbc-rdr2",
     "adr-5060",
     "adr-9070gre",
-    "ts-5070-9070xt"
+    "ts-5070-9070xt",
+    "adr-250k"
    ],
    "note": "Medições feitas em placas de 2019–2020; o 'ultra' aqui é o máximo do jogo, bem mais pesado que o 'alto'.",
    "refs": [
@@ -1414,8 +1499,75 @@
     }
    ],
    "tech": {
+    "up": [
+     "dlss",
+     "fsr"
+    ],
     "fg": false
-   }
+   },
+   "cpuRefs": [
+    {
+     "cpu": "ryzen-7-9800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 235
+    },
+    {
+     "cpu": "ryzen-7-7800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 215
+    },
+    {
+     "cpu": "core-ultra-9-285k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 195
+    },
+    {
+     "cpu": "core-ultra-7-270k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 191
+    },
+    {
+     "cpu": "ryzen-7-9700x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 186
+    },
+    {
+     "cpu": "ryzen-5-9600x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 185
+    },
+    {
+     "cpu": "core-ultra-7-265k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 184
+    },
+    {
+     "cpu": "core-ultra-5-245k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 182
+    },
+    {
+     "cpu": "core-i5-14600k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 182
+    },
+    {
+     "cpu": "core-ultra-5-250k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 180
+    }
+   ],
+   "vram": 6
   },
   {
    "id": "cyberpunk-2077",
@@ -1427,11 +1579,12 @@
    "year": 2020,
    "genre": "RPG de ação",
    "esports": false,
-   "cpuCap": 300,
+   "cpuCap": 260,
    "confidence": "alta",
    "src": [
     "nbc-4070",
-    "nbc-5070"
+    "nbc-5070",
+    "adr-250k"
    ],
    "refs": [
     {
@@ -1456,7 +1609,93 @@
       49.2
      ]
     }
-   ]
+   ],
+   "cpuRefs": [
+    {
+     "cpu": "ryzen-7-9800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 184,
+     "rt": true
+    },
+    {
+     "cpu": "ryzen-7-7800x3d",
+     "res": "720",
+     "q": "ultra",
+     "fps": 159,
+     "rt": true
+    },
+    {
+     "cpu": "core-ultra-7-270k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 146,
+     "rt": true
+    },
+    {
+     "cpu": "core-ultra-9-285k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 143,
+     "rt": true
+    },
+    {
+     "cpu": "core-i5-14600k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 141,
+     "rt": true
+    },
+    {
+     "cpu": "core-ultra-5-250k-plus",
+     "res": "720",
+     "q": "ultra",
+     "fps": 141,
+     "rt": true
+    },
+    {
+     "cpu": "ryzen-7-9700x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 133,
+     "rt": true
+    },
+    {
+     "cpu": "core-ultra-7-265k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 131,
+     "rt": true
+    },
+    {
+     "cpu": "core-ultra-5-245k",
+     "res": "720",
+     "q": "ultra",
+     "fps": 127,
+     "rt": true
+    },
+    {
+     "cpu": "ryzen-5-9600x",
+     "res": "720",
+     "q": "ultra",
+     "fps": 120,
+     "rt": true
+    }
+   ],
+   "tech": {
+    "up": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
+    "fg": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
+    "fsr4": true
+   },
+   "vram": 6.5
   },
   {
    "id": "black-myth-wukong",
@@ -1852,7 +2091,8 @@
       }
      ]
     }
-   ]
+   ],
+   "vram": 7
   },
   {
    "id": "alan-wake-2",
@@ -1880,7 +2120,8 @@
       40
      ]
     }
-   ]
+   ],
+   "vram": 8
   },
   {
    "id": "stalker-2",
@@ -2139,7 +2380,8 @@
       }
      ]
     }
-   ]
+   ],
+   "vram": 8
   },
   {
    "id": "monster-hunter-wilds",
@@ -2203,7 +2445,8 @@
       }
      ]
     }
-   ]
+   ],
+   "vram": 8
   },
   {
    "id": "kingdom-come-deliverance-2",
@@ -2303,7 +2546,8 @@
     }
    ],
    "rt": "always",
-   "note": "O ray tracing é obrigatório neste jogo e já está incluído nas medições."
+   "note": "O ray tracing é obrigatório neste jogo e já está incluído nas medições.",
+   "vram": 9
   },
   {
    "id": "doom-the-dark-ages",
@@ -2333,7 +2577,8 @@
     }
    ],
    "rt": "always",
-   "note": "O ray tracing é obrigatório neste jogo e já está incluído nas medições."
+   "note": "O ray tracing é obrigatório neste jogo e já está incluído nas medições.",
+   "vram": 8
   },
   {
    "id": "oblivion-remastered",
@@ -2931,7 +3176,8 @@
       40
      ]
     }
-   ]
+   ],
+   "vram": 8
   },
   {
    "id": "the-witcher-3",
@@ -2959,7 +3205,17 @@
       56
      ]
     }
-   ]
+   ],
+   "tech": {
+    "up": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
+    "fg": [
+     "dlss"
+    ]
+   }
   },
   {
    "id": "starfield",
@@ -3061,8 +3317,13 @@
     }
    ],
    "tech": {
+    "up": [
+     "dlss",
+     "fsr"
+    ],
     "fg": false
-   }
+   },
+   "vram": 8
   },
   {
    "id": "resident-evil-4",
@@ -3160,6 +3421,9 @@
     }
    ],
    "tech": {
+    "up": [
+     "fsr"
+    ],
     "fg": false
    }
   },
@@ -3191,7 +3455,18 @@
       74
      ]
     }
-   ]
+   ],
+   "tech": {
+    "up": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
+    "fg": [
+     "dlss",
+     "fsr"
+    ]
+   }
   },
   {
    "id": "space-marine-2",
@@ -3258,7 +3533,15 @@
      ]
     }
    ],
-   "rt": "none"
+   "rt": "none",
+   "tech": {
+    "up": [
+     "dlss",
+     "fsr",
+     "xess"
+    ],
+    "fg": false
+   }
   },
   {
    "id": "final-fantasy-xvi",
@@ -3320,7 +3603,8 @@
       }
      ]
     }
-   ]
+   ],
+   "vram": 8
   },
   {
    "id": "avatar-frontiers-of-pandora",
@@ -3757,7 +4041,8 @@
     "rx-570-4gb",
     "rx-vega-64",
     "rx-vega-56"
-   ]
+   ],
+   "vram": 9
   },
   {
    "id": "crimson-desert",
@@ -3806,7 +4091,8 @@
      ]
     }
    ],
-   "note": "'Ultra' corresponde ao preset Cinemático."
+   "note": "'Ultra' corresponde ao preset Cinemático.",
+   "vram": 8
   },
   {
    "id": "clair-obscur",
@@ -3872,7 +4158,8 @@
      ]
     }
    ],
-   "note": "'Ultra' corresponde ao preset Épico."
+   "note": "'Ultra' corresponde ao preset Épico.",
+   "vram": 7.5
   },
   {
    "id": "borderlands-4",
@@ -3911,7 +4198,8 @@
      ]
     }
    ],
-   "note": "'Ultra' corresponde ao preset Badass. Jogo conhecido por rodar mal mesmo em placas topo de linha."
+   "note": "'Ultra' corresponde ao preset Badass. Jogo conhecido por rodar mal mesmo em placas topo de linha.",
+   "vram": 8
   },
   {
    "id": "dying-light-the-beast",
@@ -3967,7 +4255,8 @@
     "ts-5070-9070xt",
     "ts-5080",
     "ts-5050",
-    "ts-5070"
+    "ts-5070",
+    "adr-250k"
    ],
    "refs": [
     {
@@ -4011,7 +4300,69 @@
      ]
     }
    ],
-   "note": "Medições no preset Ultra; com Lumen ligado o jogo fica mais pesado."
+   "note": "Medições no preset Ultra; com Lumen ligado o jogo fica mais pesado.",
+   "cpuRefs": [
+    {
+     "cpu": "core-ultra-7-270k-plus",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 163
+    },
+    {
+     "cpu": "ryzen-7-9800x3d",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 161
+    },
+    {
+     "cpu": "core-ultra-5-250k-plus",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 160
+    },
+    {
+     "cpu": "core-ultra-9-285k",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 153
+    },
+    {
+     "cpu": "ryzen-7-7800x3d",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 150
+    },
+    {
+     "cpu": "core-ultra-7-265k",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 144
+    },
+    {
+     "cpu": "core-ultra-5-245k",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 141
+    },
+    {
+     "cpu": "core-i5-14600k",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 141
+    },
+    {
+     "cpu": "ryzen-7-9700x",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 139
+    },
+    {
+     "cpu": "ryzen-5-9600x",
+     "res": "1080",
+     "q": "ultra",
+     "fps": 135
+    }
+   ]
   },
   {
    "id": "overwatch-2",
@@ -4053,8 +4404,13 @@
    "fpsCap": 600,
    "rt": "none",
    "tech": {
+    "up": [
+     "fsr",
+     "dlss"
+    ],
     "fg": false
-   }
+   },
+   "vram": 3
   },
   {
    "id": "valorant",
@@ -4097,7 +4453,8 @@
    "tech": {
     "up": false,
     "fg": false
-   }
+   },
+   "vram": 2
   },
   {
    "id": "apex-legends",
@@ -4141,7 +4498,8 @@
    "tech": {
     "up": false,
     "fg": false
-   }
+   },
+   "vram": 4
   },
   {
    "id": "delta-force",
@@ -4247,7 +4605,16 @@
       }
      ]
     }
-   ]
+   ],
+   "tech": {
+    "up": [
+     "dlss",
+     "fsr"
+    ],
+    "fg": [
+     "dlss"
+    ]
+   }
   },
   {
    "id": "resident-evil-requiem",
@@ -4277,7 +4644,8 @@
      ]
     }
    ],
-   "note": "Medido com ray tracing médio. O Path Tracing exige muita memória de vídeo: placas de 8 GB despencam."
+   "note": "Medido com ray tracing médio. O Path Tracing exige muita memória de vídeo: placas de 8 GB despencam.",
+   "vram": 9
   }
  ]
 }

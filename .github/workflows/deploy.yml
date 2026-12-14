@@ -1,0 +1,62 @@
+name: Publicar
+
+# Na main: roda as verificações e só publica no GitHub Pages se tudo passar.
+# Para valer, em Settings › Pages › Build and deployment, escolha "GitHub Actions"
+# como Source. Enquanto estiver em "Deploy from a branch", este workflow só testa
+# e avisa (o GitHub continua publicando a branch direto, sem esperar os testes).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    uses: ./.github/workflows/checks.yml
+
+  publicar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Pages está configurado para GitHub Actions?
+        id: modo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tipo=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo "desconhecido")
+          echo "tipo=$tipo" >> "$GITHUB_OUTPUT"
+          if [ "$tipo" != "workflow" ]; then
+            echo "::warning::GitHub Pages está como '$tipo'. Para publicar só depois dos testes, mude Settings › Pages › Source para 'GitHub Actions'."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.modo.outputs.tipo == 'workflow'
+
+      - name: Monta o site
+        if: steps.modo.outputs.tipo == 'workflow'
+        run: |
+          mkdir _site
+          cp -r index.html assets data jogos sitemap.xml robots.txt .nojekyll _site/
+
+      - uses: actions/configure-pages@v5
+        if: steps.modo.outputs.tipo == 'workflow'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.modo.outputs.tipo == 'workflow'
+        with:
+          path: _site
+
+      - id: deploy
+        if: steps.modo.outputs.tipo == 'workflow'
+        uses: actions/deploy-pages@v4
