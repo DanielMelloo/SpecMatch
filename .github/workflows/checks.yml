@@ -1,0 +1,39 @@
+name: Verificações
+
+# Reutilizado pelos workflows "Testes" e "Publicar".
+on:
+  workflow_call:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dados de hardware estão atualizados
+        run: |
+          python3 tools/build_hardware.py
+          git diff --exit-code data/gpus.json data/cpus.json || {
+            echo "::error::data/gpus.json ou data/cpus.json não batem com tools/build_hardware.py. Rode 'python3 tools/build_hardware.py' e faça commit do resultado."
+            exit 1
+          }
+
+      - name: Testes do motor e da precisão
+        run: node --test tests/*.test.mjs
+
+      - name: Páginas de jogos estão atualizadas
+        run: |
+          node tools/build_pages.mjs
+          git add -N jogos sitemap.xml robots.txt
+          git diff --exit-code jogos sitemap.xml robots.txt || {
+            echo "::error::As páginas em jogos/ estão desatualizadas. Rode 'node tools/build_pages.mjs' e faça commit do resultado."
+            exit 1
+          }

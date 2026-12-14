@@ -33,13 +33,19 @@
       <form class="controls card" id="play-form" autocomplete="off" onsubmit="return false">
         <h1 class="controls__title">O que você quer jogar?</h1>
 
+        <div class="field" id="multi" hidden>
+          <span class="field__label">Seus jogos</span>
+          <div class="gamelist" id="game-chips"></div>
+        </div>
+
         <div class="field">
-          <label for="game-input">Jogo</label>
+          <label for="game-input" id="game-label">Jogo</label>
           <div class="combo" data-combo="game">
             <input id="game-input" type="text" role="combobox" aria-expanded="false" aria-controls="game-list" aria-autocomplete="list" placeholder="Busque: CS2, Cyberpunk, GTA…">
             <ul id="game-list" role="listbox" class="combo__list" hidden></ul>
           </div>
           <div class="quick" id="quick-games" aria-label="Jogos populares"></div>
+          <button type="button" class="link-btn" id="add-game">+ Adicionar outro jogo (achar um PC que rode todos)</button>
         </div>
 
         <fieldset class="field">
@@ -78,6 +84,7 @@
               <label><input type="checkbox" value="Intel" checked> Intel</label>
             </div>
             <label class="switch"><input type="checkbox" id="include-old"> Incluir modelos antigos (anteriores a 2020)</label>
+            <label class="switch"><input type="checkbox" id="include-laptop"> Incluir placas de notebook (estimativa)</label>
           </div>
         </details>
       </form>
@@ -124,6 +131,23 @@
           <div class="seg seg--wrap" id="pc-fps"></div>
         </fieldset>
 
+        <details class="field compare" id="compare">
+          <summary>Comparar / simular upgrade</summary>
+          <div class="compare__body">
+            <p class="field__hint">Escolha outra placa ou outro processador para ver quanto o fps muda em cada jogo.</p>
+            <label for="gpu2-input">Nova placa de vídeo</label>
+            <div class="combo">
+              <input id="gpu2-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu2-list" aria-autocomplete="list">
+              <ul id="gpu2-list" role="listbox" class="combo__list" hidden></ul>
+            </div>
+            <label for="cpu2-input">Novo processador</label>
+            <div class="combo">
+              <input id="cpu2-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu2-list" aria-autocomplete="list">
+              <ul id="cpu2-list" role="listbox" class="combo__list" hidden></ul>
+            </div>
+          </div>
+        </details>
+
         <fieldset class="field tech">
           <legend>Tecnologias</legend>
           <div class="tech__row"><span>Ray tracing</span><div class="seg seg--sm" id="pc-rt"></div></div>
@@ -146,7 +170,7 @@
   </main>
 
   <footer class="foot wrap">
-    <p>SpecMatch · por <a href="https://danielmello.tech">Daniel Mello</a> · <a href="https://github.com/DanielMelloo/SpecMatch">código no GitHub</a> · GPLv2</p>
+    <p>SpecMatch · por <a href="https://danielmello.tech">Daniel Mello</a> · <a href="jogos/">Todos os jogos</a> · <a href="https://github.com/DanielMelloo/SpecMatch">código no GitHub</a> · GPLv2</p>
     <p class="muted">Por padrão, as estimativas são sem ray tracing, upscaling e geração de quadros; ligue nas opções. Cenas, patches e drivers mudam o resultado real.</p>
   </footer>
 

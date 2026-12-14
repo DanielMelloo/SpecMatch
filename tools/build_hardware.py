@@ -132,6 +132,8 @@ def features(name):
         return {"rt": True, "upscaler": "DLSS 4", "upscalerGood": True, "fg": 2, "fgName": "FSR Frame Generation (via FSR 3)"}
     if "RX 90" in n:
         return {"rt": True, "upscaler": "FSR 4", "upscalerGood": True, "fg": 2, "fgName": "FSR Frame Generation"}
+    if "RX 7" in n and n.endswith("S"):
+        return {"rt": True, "upscaler": "FSR 3", "upscalerGood": False, "fg": 2, "fgName": "FSR 3 Frame Generation"}
     if "RX 7" in n or "RX 6" in n and "RX 6400" not in n and "RX 6500" not in n:
         return {"rt": True, "upscaler": "FSR 3", "upscalerGood": False, "fg": 2, "fgName": "FSR 3 Frame Generation"}
     if "Arc B" in n:
@@ -181,6 +183,25 @@ TOMS_LEGACY = {
     "Intel Arc A380": (28.4, 19.5, None),
 }
 
+GPU_POWER = {
+    "GeForce RTX 5090": 575, "GeForce RTX 4090": 450, "GeForce RTX 5080": 360, "Radeon RX 7900 XTX": 355, "GeForce RTX 4080 Super": 320,
+    "GeForce RTX 4080": 320, "GeForce RTX 5070 Ti": 300, "Radeon RX 9070 XT": 304, "Radeon RX 7900 XT": 315, "GeForce RTX 4070 Ti Super": 285,
+    "Radeon RX 9070": 220, "GeForce RTX 3090 Ti": 450, "GeForce RTX 4070 Ti": 285, "GeForce RTX 5070": 250, "GeForce RTX 3090": 350,
+    "GeForce RTX 4070 Super": 220, "Radeon RX 6950 XT": 335, "GeForce RTX 3080 Ti": 350, "Radeon RX 9070 GRE": 220, "Radeon RX 7800 XT": 263,
+    "Radeon RX 6900 XT": 300, "GeForce RTX 3080": 320, "Radeon RX 6800 XT": 300, "GeForce RTX 4070": 200, "GeForce RTX 5060 Ti 16GB": 180,
+    "Radeon RX 7700 XT": 245, "Radeon RX 9060 XT 16GB": 160, "GeForce RTX 5060 Ti 8GB": 180, "GeForce RTX 3070 Ti": 290, "Radeon RX 9060 XT 8GB": 150,
+    "GeForce RTX 4060 Ti 16GB": 165, "Radeon RX 7600 XT": 190, "GeForce RTX 3070": 220, "GeForce RTX 4060 Ti 8GB": 160, "Radeon RX 6750 XT": 250,
+    "GeForce RTX 5060": 145, "Radeon RX 6700 XT": 230, "Intel Arc B580": 190, "GeForce RTX 3060 Ti": 200, "GeForce RTX 4060": 115,
+    "Radeon RX 7600": 165, "GeForce RTX 5050": 130, "Intel Arc B570": 150, "GeForce RTX 3060 12GB": 170, "Radeon RX 6650 XT": 180,
+    "Radeon RX 6600 XT": 160, "Radeon RX 6600": 132, "GeForce RTX 3050": 130, "GeForce RTX 2080 Ti": 250, "GeForce RTX 2080 Super": 250,
+    "GeForce RTX 2070 Super": 215, "GeForce RTX 2070": 175, "GeForce RTX 2060 Super": 175, "GeForce RTX 2060": 160, "GeForce GTX 1660 Super": 125,
+    "GeForce GTX 1660 Ti": 120, "GeForce GTX 1660": 120, "GeForce GTX 1650 Super": 100, "GeForce GTX 1650": 75, "GeForce GTX 1080 Ti": 250,
+    "GeForce GTX 1080": 180, "GeForce GTX 1070 Ti": 180, "GeForce GTX 1070": 150, "GeForce GTX 1060 6GB": 120, "GeForce GTX 1050 Ti": 75,
+    "Radeon RX 6500 XT": 107, "Radeon RX 6400": 53, "Radeon RX 5700 XT": 225, "Radeon RX 5700": 180, "Radeon RX 5600 XT": 150,
+    "Radeon RX 5500 XT 8GB": 130, "Radeon RX 590": 225, "Radeon RX 580 8GB": 185, "Radeon RX 570 4GB": 150, "Radeon RX Vega 64": 295,
+    "Radeon RX Vega 56": 210, "Intel Arc A770 16GB": 225, "Intel Arc A750": 225, "Intel Arc A380": 75,
+}
+
 # VRAM (GB) e ano de lançamento
 META = {
     "GeForce RTX 5090": (32, 2025), "GeForce RTX 4090": (24, 2022), "GeForce RTX 5080": (16, 2025),
@@ -210,6 +231,36 @@ META = {
     "Radeon RX 580 8GB": (8, 2017), "Radeon RX 570 4GB": (4, 2017), "Radeon RX Vega 64": (8, 2017),
     "Radeon RX Vega 56": (8, 2017), "Intel Arc A770 16GB": (16, 2022), "Intel Arc A750": (8, 2022),
     "Intel Arc A380": (6, 2022),
+}
+
+
+# GPUs de notebook: estimativa a partir da média do 3DMark Time Spy (gráficos)
+# reunida pelo Notebookcheck, comparada com uma placa desktop de referência.
+# O desempenho real varia bastante com o TGP de cada notebook.
+# nome: (desktop de referência, Time Spy do notebook, Time Spy da referência, VRAM, ano)
+LAPTOP = {
+    "GeForce RTX 5090 Laptop": ("GeForce RTX 4070 Ti Super", 22000, 24000, 24, 2025),
+    "GeForce RTX 5080 Laptop": ("GeForce RTX 4070 Super", 19000, 21000, 16, 2025),
+    "GeForce RTX 5070 Ti Laptop": ("GeForce RTX 4070", 15000, 17700, 12, 2025),
+    "GeForce RTX 5070 Laptop": ("GeForce RTX 4060 Ti 8GB", 12500, 13500, 8, 2025),
+    "GeForce RTX 5060 Laptop": ("GeForce RTX 4060", 11000, 10600, 8, 2025),
+    "GeForce RTX 5050 Laptop": ("GeForce RTX 4060", 9000, 10600, 8, 2025),
+    "GeForce RTX 4090 Laptop": ("GeForce RTX 4070 Super", 20000, 21000, 16, 2023),
+    "GeForce RTX 4080 Laptop": ("GeForce RTX 4070", 17500, 17700, 12, 2023),
+    "GeForce RTX 4070 Laptop": ("GeForce RTX 4060", 11000, 10600, 8, 2023),
+    "GeForce RTX 4060 Laptop": ("GeForce RTX 4060", 10000, 10600, 8, 2023),
+    "GeForce RTX 4050 Laptop": ("GeForce RTX 3060 12GB", 8500, 8700, 6, 2023),
+    "GeForce RTX 3080 Ti Laptop": ("GeForce RTX 4060 Ti 8GB", 13000, 13500, 16, 2022),
+    "GeForce RTX 3080 Laptop": ("GeForce RTX 4060", 11500, 10600, 8, 2021),
+    "GeForce RTX 3070 Ti Laptop": ("GeForce RTX 4060", 11000, 10600, 8, 2022),
+    "GeForce RTX 3070 Laptop": ("GeForce RTX 4060", 10000, 10600, 8, 2021),
+    "GeForce RTX 3060 Laptop": ("GeForce RTX 3060 12GB", 8500, 8700, 6, 2021),
+    "GeForce RTX 3050 Laptop": ("GeForce GTX 1660 Super", 5000, 6000, 4, 2021),
+    "GeForce RTX 2060 Laptop": ("GeForce GTX 1660 Super", 6000, 6000, 6, 2019),
+    "GeForce GTX 1660 Ti Laptop": ("GeForce GTX 1660 Super", 5500, 6000, 6, 2019),
+    "GeForce GTX 1650 Laptop": ("GeForce GTX 1650", 3500, 3700, 4, 2019),
+    "Radeon RX 7700S": ("GeForce RTX 4060", 9700, 10600, 8, 2023),
+    "Radeon RX 7600S": ("GeForce RTX 3060 12GB", 8700, 8700, 8, 2023),
 }
 
 
@@ -264,10 +315,27 @@ def build_gpus():
         out.append(dict(id=slug(name), name=name, brand=brand(name), vram=vram, year=year,
                         fps={"1080": round(f1080, 1), "1440": round(f1440, 1), "2160": round(f2160, 1)},
                         source="toms-legado-convertido"))
+    by_name = {g["name"]: g for g in out}
+    for name, (ref, ts, ts_ref, vram, year) in LAPTOP.items():
+        r = by_name[ref]
+        k = ts / ts_ref
+        g = dict(id=slug(name), name=name, brand=brand(name), vram=vram, year=year, laptop=True,
+                 fps={res: round(v * k, 1) for res, v in r["fps"].items()},
+                 source=f"notebook-estimado ({ref} × {k:.2f})")
+        out.append(g)
+        GPU_POWER.setdefault(name, 100)
     for g in out:
+        g["power"] = GPU_POWER[g["name"]]
         f = features(g["name"])
         g["features"] = f
-        if g["name"] in TOMS_RT_2026:
+        if g.get("laptop"):
+            ref, ts, ts_ref = LAPTOP[g["name"]][:3]
+            if ref in TOMS_RT_2026 and f["rt"]:
+                g["rt"] = {res: round(v * ts / ts_ref, 1) for res, v in zip(("1080", "1440", "2160"), TOMS_RT_2026[ref])}
+            elif f["rt"]:
+                g["rt"] = {res: round(v * 0.4, 1) for res, v in g["fps"].items()}
+                g["rtEstimated"] = True
+        elif g["name"] in TOMS_RT_2026:
             r = TOMS_RT_2026[g["name"]]
             g["rt"] = {"1080": round(r[0], 1), "1440": round(r[1], 1), "2160": round(r[2], 1)}
         elif f["rt"]:
@@ -366,6 +434,41 @@ ALIASES = {
 }
 
 
+# Consumo típico (W): TDP/PBP para processadores, consumo de placa para GPUs
+CPU_TDP = {
+    "Ryzen 7 9850X3D": 120, "Ryzen 7 9800X3D": 120, "Ryzen 9 9950X3D": 170, "Ryzen 9 9900X3D": 120, "Ryzen 7 7800X3D": 120,
+    "Ryzen 9 7950X3D": 120, "Ryzen 5 7600X3D": 65, "Core i9-14900K": 125, "Core Ultra 7 270K Plus": 125, "Ryzen 9 7900X3D": 120,
+    "Ryzen 9 9950X": 170, "Core i9-13900K": 125, "Core i7-14700K": 125, "Core i7-13700K": 125, "Ryzen 9 9900X": 120,
+    "Core Ultra 5 250K Plus": 125, "Core i5-14600K": 125, "Ryzen 5 9600X": 65, "Core Ultra 9 285K": 125, "Ryzen 9 7950X": 170,
+    "Core i5-13600K": 125, "Ryzen 7 7700X": 105, "Core Ultra 7 265K": 125, "Ryzen 9 7900X": 170, "Ryzen 5 7600X": 105,
+    "Core Ultra 5 245K": 125, "Core i7-12700K": 125, "Core Ultra 5 225": 65, "Core i5-12600K": 125, "Core i5-14400": 65,
+    "Ryzen 7 5800X3D": 105, "Ryzen 7 7700": 65, "Ryzen 9 7900": 65, "Ryzen 5 7600": 65, "Ryzen 9 5950X": 105,
+    "Ryzen 9 5900X": 105, "Ryzen 7 5800X": 105, "Ryzen 7 5700X": 65, "Ryzen 5 5600X": 65, "Core i5-12400": 65,
+    "Core i9-12900K": 125, "Core i9-11900K": 125, "Core i7-11700K": 125, "Core i5-11600K": 125, "Core i5-11400": 65,
+    "Core i9-10900K": 125, "Core i7-10700K": 125, "Ryzen 7 5700G": 65, "Core i5-10600K": 125, "Core i7-9700K": 95,
+    "Core i9-9900K": 95, "Ryzen 5 5600G": 65, "Ryzen 7 3700X": 65, "Ryzen 5 3600": 65, "Core i7-8700K": 95,
+    "Ryzen 3 3300X": 65, "Core i5-9600K": 95, "Core i5-9400F": 65, "Core i5-8400": 65, "Core i3-10100": 65,
+    "Ryzen 7 2700X": 105, "Ryzen 5 2600X": 95, "Core i3-9100": 65, "Ryzen 5 1600X": 95, "Ryzen 5 3400G": 65,
+    "Ryzen 3 3200G": 65, "Ryzen 3 2200G": 65, "Ryzen 7 9700X": 65, "Ryzen 5 9600": 65, "Ryzen 7 5700X3D": 105,
+    "Ryzen 5 5600": 65, "Ryzen 5 5500": 65, "Core i5-13400": 65, "Core i3-12100": 60, "Core i7-14700": 65, "Core i5-14600": 65,
+}
+
+
+def cpu_platform(n):
+    import re
+    if n.startswith("Ryzen"):
+        gen = int(re.search(r"Ryzen \d (\d)", n).group(1))
+        return ("AM5", "DDR5") if gen in (7, 9) else ("AM4", "DDR4")
+    if "Ultra" in n:
+        return ("LGA1851", "DDR5")
+    gen = int(re.search(r"i\d-(\d+)", n).group(1)[:-3])
+    if gen >= 12:
+        return ("LGA1700", "DDR4 ou DDR5")
+    if gen >= 10:
+        return ("LGA1200", "DDR4")
+    return ("LGA1151", "DDR4")
+
+
 def build_cpus():
     common1 = [k for k in TOMS_CPU_L1 if k in TOMS_CPU_2026]
     k1 = statistics.mean(TOMS_CPU_2026[k] / TOMS_CPU_L1[k] for k in common1)
@@ -385,8 +488,10 @@ def build_cpus():
     out = []
     for n, s in scores.items():
         ct, year = CPU_META[n]
+        sock, mem = cpu_platform(n)
         out.append(dict(id=slug(n), name=n, brand="AMD" if n.startswith("Ryzen") else "Intel",
-                        cores=ct, year=year, score=round(s, 1), source=src[n], aliases=ALIASES.get(n, [])))
+                        cores=ct, year=year, score=round(s, 1), source=src[n], aliases=ALIASES.get(n, []),
+                        socket=sock, memory=mem, tdp=CPU_TDP[n], x3d="X3D" in n))
     out.sort(key=lambda c: -c["score"])
     return out, {"factorLegacy1": round(k1, 4), "factorLegacy2": round(k2, 4)}
 

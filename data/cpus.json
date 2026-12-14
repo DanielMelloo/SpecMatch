@@ -13,7 +13,11 @@
    "year": 2026,
    "score": 100,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-7-9800x3d",
@@ -23,7 +27,11 @@
    "year": 2024,
    "score": 97,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-9-9950x3d",
@@ -33,7 +41,11 @@
    "year": 2025,
    "score": 95.7,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 170,
+   "x3d": true
   },
   {
    "id": "ryzen-9-9900x3d",
@@ -43,7 +55,11 @@
    "year": 2025,
    "score": 86.9,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-7-7800x3d",
@@ -53,7 +69,11 @@
    "year": 2023,
    "score": 85.6,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-9-7950x3d",
@@ -63,7 +83,11 @@
    "year": 2023,
    "score": 83.9,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-5-7600x3d",
@@ -73,7 +97,11 @@
    "year": 2024,
    "score": 80.6,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": true
   },
   {
    "id": "core-i9-14900k",
@@ -85,7 +113,11 @@
    "source": "toms-2026",
    "aliases": [
     "i9-14900KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-ultra-7-270k-plus",
@@ -95,7 +127,11 @@
    "year": 2026,
    "score": 77.5,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-9-7900x3d",
@@ -105,7 +141,11 @@
    "year": 2023,
    "score": 77.1,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": true
   },
   {
    "id": "ryzen-9-9950x",
@@ -115,7 +155,11 @@
    "year": 2024,
    "score": 76.9,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 170,
+   "x3d": false
   },
   {
    "id": "core-i9-13900k",
@@ -127,7 +171,11 @@
    "source": "toms-2026",
    "aliases": [
     "i9-13900KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i7-14700k",
@@ -139,7 +187,11 @@
    "source": "toms-2026",
    "aliases": [
     "i7-14700KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i7-13700k",
@@ -151,7 +203,11 @@
    "source": "toms-2026",
    "aliases": [
     "i7-13700KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-7-5800x3d",
@@ -161,7 +217,11 @@
    "year": 2022,
    "score": 75.1,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": true
   },
   {
    "id": "ryzen-7-9700x",
@@ -171,7 +231,11 @@
    "year": 2024,
    "score": 74.1,
    "source": "estimado",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-9-9900x",
@@ -181,7 +245,11 @@
    "year": 2024,
    "score": 73.9,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 120,
+   "x3d": false
   },
   {
    "id": "core-ultra-5-250k-plus",
@@ -191,7 +259,11 @@
    "year": 2026,
    "score": 73.3,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i5-14600k",
@@ -203,7 +275,11 @@
    "source": "toms-2026",
    "aliases": [
     "i5-14600KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-5-9600x",
@@ -213,7 +289,11 @@
    "year": 2024,
    "score": 72.6,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i7-14700",
@@ -225,7 +305,11 @@
    "source": "estimado",
    "aliases": [
     "i7-14700F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-ultra-9-285k",
@@ -235,7 +319,11 @@
    "year": 2024,
    "score": 71.8,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-5-9600",
@@ -245,7 +333,11 @@
    "year": 2025,
    "score": 71.1,
    "source": "estimado",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-9-7950x",
@@ -255,7 +347,11 @@
    "year": 2022,
    "score": 71.0,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 170,
+   "x3d": false
   },
   {
    "id": "core-i5-13600k",
@@ -267,7 +363,11 @@
    "source": "toms-2026",
    "aliases": [
     "i5-13600KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-7-7700x",
@@ -277,7 +377,11 @@
    "year": 2022,
    "score": 70.6,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "ryzen-7-5700x3d",
@@ -287,7 +391,11 @@
    "year": 2024,
    "score": 70.6,
    "source": "estimado",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": true
   },
   {
    "id": "core-ultra-7-265k",
@@ -299,7 +407,11 @@
    "source": "toms-2026",
    "aliases": [
     "Ultra 7 265KF"
-   ]
+   ],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-9-7900x",
@@ -309,7 +421,11 @@
    "year": 2022,
    "score": 69.2,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 170,
+   "x3d": false
   },
   {
    "id": "ryzen-7-7700",
@@ -319,7 +435,11 @@
    "year": 2023,
    "score": 68.5,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-14600",
@@ -331,7 +451,11 @@
    "source": "estimado",
    "aliases": [
     "i5-14600F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-9-7900",
@@ -341,7 +465,11 @@
    "year": 2023,
    "score": 67.4,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-5-7600x",
@@ -351,7 +479,11 @@
    "year": 2022,
    "score": 67.3,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "core-ultra-5-245k",
@@ -361,7 +493,11 @@
    "year": 2024,
    "score": 67.1,
    "source": "toms-2026",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i7-12700k",
@@ -373,7 +509,11 @@
    "source": "toms-2026",
    "aliases": [
     "i7-12700KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-5-7600",
@@ -383,7 +523,11 @@
    "year": 2023,
    "score": 63.4,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM5",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i9-12900k",
@@ -395,7 +539,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i9-12900KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-ultra-5-225",
@@ -407,7 +555,11 @@
    "source": "toms-2026",
    "aliases": [
     "Ultra 5 225F"
-   ]
+   ],
+   "socket": "LGA1851",
+   "memory": "DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-12600k",
@@ -419,7 +571,11 @@
    "source": "toms-2026",
    "aliases": [
     "i5-12600KF"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i9-11900k",
@@ -429,7 +585,11 @@
    "year": 2021,
    "score": 58.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i5-14400",
@@ -441,7 +601,11 @@
    "source": "toms-2026",
    "aliases": [
     "i5-14400F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-9-5950x",
@@ -451,7 +615,11 @@
    "year": 2020,
    "score": 57.3,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "ryzen-9-5900x",
@@ -461,7 +629,11 @@
    "year": 2020,
    "score": 57.0,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "ryzen-7-5800x",
@@ -471,7 +643,11 @@
    "year": 2020,
    "score": 56.4,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "core-i5-13400",
@@ -483,7 +659,11 @@
    "source": "estimado",
    "aliases": [
     "i5-13400F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-7-5700x",
@@ -493,7 +673,11 @@
    "year": 2022,
    "score": 55.3,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i7-11700k",
@@ -503,7 +687,11 @@
    "year": 2021,
    "score": 54.3,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-5-5600x",
@@ -513,7 +701,11 @@
    "year": 2020,
    "score": 53.7,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i9-10900k",
@@ -523,7 +715,11 @@
    "year": 2020,
    "score": 53.5,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i5-12400",
@@ -535,7 +731,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i5-12400F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-11600k",
@@ -545,7 +745,11 @@
    "year": 2021,
    "score": 52.9,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-5-5600",
@@ -555,7 +759,11 @@
    "year": 2022,
    "score": 52.1,
    "source": "estimado",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-11400",
@@ -567,7 +775,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i5-11400F"
-   ]
+   ],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i7-10700k",
@@ -577,7 +789,11 @@
    "year": 2020,
    "score": 50.7,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "ryzen-7-5700g",
@@ -587,7 +803,11 @@
    "year": 2021,
    "score": 48.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i3-12100",
@@ -599,7 +819,11 @@
    "source": "estimado",
    "aliases": [
     "i3-12100F"
-   ]
+   ],
+   "socket": "LGA1700",
+   "memory": "DDR4 ou DDR5",
+   "tdp": 60,
+   "x3d": false
   },
   {
    "id": "core-i5-10600k",
@@ -611,7 +835,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i5-10600KF"
-   ]
+   ],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 125,
+   "x3d": false
   },
   {
    "id": "core-i7-9700k",
@@ -623,7 +851,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i7-9700KF"
-   ]
+   ],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "core-i9-9900k",
@@ -635,7 +867,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i9-9900KF"
-   ]
+   ],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "ryzen-5-5500",
@@ -645,7 +881,11 @@
    "year": 2022,
    "score": 45.6,
    "source": "estimado",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-5-5600g",
@@ -655,7 +895,11 @@
    "year": 2021,
    "score": 45.3,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-7-3700x",
@@ -665,7 +909,11 @@
    "year": 2019,
    "score": 44.9,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-5-3600",
@@ -675,7 +923,11 @@
    "year": 2019,
    "score": 43.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i7-8700k",
@@ -685,7 +937,11 @@
    "year": 2017,
    "score": 43.1,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "ryzen-3-3300x",
@@ -695,7 +951,11 @@
    "year": 2020,
    "score": 42.5,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-9600k",
@@ -705,7 +965,11 @@
    "year": 2018,
    "score": 42.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "core-i5-9400f",
@@ -717,7 +981,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i5-9400"
-   ]
+   ],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i5-8400",
@@ -727,7 +995,11 @@
    "year": 2017,
    "score": 40.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "core-i3-10100",
@@ -739,7 +1011,11 @@
    "source": "toms-legado-convertido",
    "aliases": [
     "i3-10100F"
-   ]
+   ],
+   "socket": "LGA1200",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-7-2700x",
@@ -749,7 +1025,11 @@
    "year": 2018,
    "score": 37.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 105,
+   "x3d": false
   },
   {
    "id": "ryzen-5-2600x",
@@ -759,7 +1039,11 @@
    "year": 2018,
    "score": 36.2,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "core-i3-9100",
@@ -769,7 +1053,11 @@
    "year": 2019,
    "score": 32.7,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "LGA1151",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-5-1600x",
@@ -779,7 +1067,11 @@
    "year": 2017,
    "score": 31.5,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 95,
+   "x3d": false
   },
   {
    "id": "ryzen-5-3400g",
@@ -789,7 +1081,11 @@
    "year": 2019,
    "score": 30.7,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-3-3200g",
@@ -799,7 +1095,11 @@
    "year": 2019,
    "score": 28.9,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   },
   {
    "id": "ryzen-3-2200g",
@@ -809,7 +1109,11 @@
    "year": 2018,
    "score": 26.5,
    "source": "toms-legado-convertido",
-   "aliases": []
+   "aliases": [],
+   "socket": "AM4",
+   "memory": "DDR4",
+   "tdp": 65,
+   "x3d": false
   }
  ]
 }

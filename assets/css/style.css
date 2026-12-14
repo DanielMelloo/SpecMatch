@@ -220,3 +220,47 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 .tag--off { background: var(--card-2); color: var(--muted); }
 @media (max-width: 560px) { .tablehead { grid-template-columns: minmax(0, 1fr) 56px 70px; } .tablehead span:nth-child(2) { display: none; } }
 .seg--2 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+
+/* vários jogos */
+.field__label { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.gamelist { display: grid; gap: 6px; }
+.gchip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 6px 10px; background: var(--bg-2); cursor: pointer; text-align: left; }
+.gchip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.gchip b { display: block; font-size: .92rem; }
+.gchip small { color: var(--muted); font-size: .78rem; }
+.gchip .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+.gchip .x:hover { color: var(--bad); background: var(--card-2); }
+.goals { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.goals li { font-size: .82rem; border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; color: var(--muted); }
+.goals li b { color: var(--text); }
+.tier__games { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: .85rem; }
+.tier__games li { display: flex; justify-content: space-between; gap: 8px; }
+.tier__games span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tier__range { font-size: .8rem; color: var(--muted); margin-top: -6px; }
+.tier__foot { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.row__range { display: block; font-size: .68rem; color: var(--muted); font-weight: 400; }
+.compare summary { cursor: pointer; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; list-style: none; display: flex; gap: 6px; }
+.compare summary::before { content: "▸"; transition: transform .15s; }
+.compare[open] summary::before { transform: rotate(90deg); }
+.compare__body { display: grid; gap: 8px; margin-top: 10px; }
+.compare__body > label { font-size: .85rem; font-weight: 700; }
+.gain { font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+.gain--up { color: var(--good); } .gain--down { color: var(--bad); } .gain--zero { color: var(--muted); }
+.gametable--cmp .row, .tablehead--cmp { grid-template-columns: minmax(0, 1fr) 70px 70px 64px 96px; }
+@media (max-width: 560px) { .gametable--cmp .row, .tablehead--cmp { grid-template-columns: minmax(0, 1fr) 52px 52px 52px; } .gametable--cmp .tag, .tablehead--cmp span:nth-child(5) { display: none; } }
+.lap { font-size: .66rem; font-weight: 900; padding: 1px 5px; border-radius: 6px; background: var(--card-2); color: var(--muted); margin-left: 6px; }
+
+/* páginas estáticas (jogos/) */
+.tabs__link { padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.static { padding-top: 24px; }
+.static__card { padding: 24px 26px; max-width: 900px; margin-inline: auto; }
+.static__card h1 { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+.static__card h2 { font-size: 1.15rem; font-weight: 900; margin: 22px 0 8px; }
+.static__card li { margin-bottom: 6px; }
+.cta { display: inline-block; margin-top: 6px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 900; text-decoration: none; }
+.static__table { overflow-x: auto; }
+.static__table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.static__table th, .static__table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.static__table th[scope="row"], .static__table thead th:first-child { text-align: left; }
+.static__table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.static__games { columns: 2 260px; padding-left: 18px; }

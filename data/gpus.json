@@ -23,6 +23,7 @@
     "2160": 110.8
    },
    "source": "toms-2026",
+   "power": 575,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -48,6 +49,7 @@
     "2160": 89.1
    },
    "source": "toms-2026",
+   "power": 450,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -73,6 +75,7 @@
     "2160": 77.4
    },
    "source": "toms-2026",
+   "power": 360,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -98,6 +101,7 @@
     "2160": 70.6
    },
    "source": "toms-2026",
+   "power": 355,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -123,6 +127,7 @@
     "2160": 69.4
    },
    "source": "toms-2026",
+   "power": 320,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -148,6 +153,7 @@
     "2160": 67.5
    },
    "source": "toms-2026",
+   "power": 320,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -173,6 +179,7 @@
     "2160": 68.6
    },
    "source": "toms-2026",
+   "power": 300,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -198,6 +205,7 @@
     "2160": 65.8
    },
    "source": "toms-2026",
+   "power": 304,
    "features": {
     "rt": true,
     "upscaler": "FSR 4",
@@ -223,6 +231,7 @@
     "2160": 59.8
    },
    "source": "toms-2026",
+   "power": 315,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -248,6 +257,7 @@
     "2160": 58.5
    },
    "source": "toms-2026",
+   "power": 285,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -273,6 +283,7 @@
     "2160": 57.7
    },
    "source": "toms-2026",
+   "power": 220,
    "features": {
     "rt": true,
     "upscaler": "FSR 4",
@@ -298,6 +309,7 @@
     "2160": 59.3
    },
    "source": "toms-2026",
+   "power": 450,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -323,6 +335,7 @@
     "2160": 53.9
    },
    "source": "toms-2026",
+   "power": 285,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -348,6 +361,7 @@
     "2160": 54.3
    },
    "source": "toms-2026",
+   "power": 250,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -362,6 +376,33 @@
    }
   },
   {
+   "id": "rtx-5090-laptop",
+   "name": "GeForce RTX 5090 Laptop",
+   "brand": "NVIDIA",
+   "vram": 24,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 129.4,
+    "1440": 95.3,
+    "2160": 53.6
+   },
+   "source": "notebook-estimado (GeForce RTX 4070 Ti Super × 0.92)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 80.6,
+    "1440": 55.0,
+    "2160": 29.5
+   }
+  },
+  {
    "id": "rtx-3090",
    "name": "GeForce RTX 3090",
    "brand": "NVIDIA",
@@ -373,6 +414,7 @@
     "2160": 53.1
    },
    "source": "toms-2026",
+   "power": 350,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -398,6 +440,7 @@
     "2160": 49.2
    },
    "source": "toms-2026",
+   "power": 220,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -423,6 +466,7 @@
     "2160": 48.3
    },
    "source": "toms-2026",
+   "power": 335,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -448,6 +492,7 @@
     "2160": 51.0
    },
    "source": "toms-2026",
+   "power": 350,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -462,6 +507,33 @@
    }
   },
   {
+   "id": "rtx-4090-laptop",
+   "name": "GeForce RTX 4090 Laptop",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 120.7,
+    "1440": 86.9,
+    "2160": 46.9
+   },
+   "source": "notebook-estimado (GeForce RTX 4070 Super × 0.95)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 69.0,
+    "1440": 41.5,
+    "2160": 21.0
+   }
+  },
+  {
    "id": "rx-9070-gre",
    "name": "Radeon RX 9070 GRE",
    "brand": "AMD",
@@ -473,6 +545,7 @@
     "2160": 46.3
    },
    "source": "toms-2026",
+   "power": 220,
    "features": {
     "rt": true,
     "upscaler": "FSR 4",
@@ -498,6 +571,7 @@
     "2160": 45.1
    },
    "source": "toms-2026",
+   "power": 263,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -523,6 +597,7 @@
     "2160": 44.9
    },
    "source": "toms-2026",
+   "power": 300,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -537,6 +612,33 @@
    }
   },
   {
+   "id": "rtx-5080-laptop",
+   "name": "GeForce RTX 5080 Laptop",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 114.6,
+    "1440": 82.5,
+    "2160": 44.5
+   },
+   "source": "notebook-estimado (GeForce RTX 4070 Super × 0.90)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 65.6,
+    "1440": 39.4,
+    "2160": 20.0
+   }
+  },
+  {
    "id": "rtx-3080",
    "name": "GeForce RTX 3080",
    "brand": "NVIDIA",
@@ -548,6 +650,7 @@
     "2160": 43.9
    },
    "source": "toms-2026",
+   "power": 320,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -573,6 +676,7 @@
     "2160": 42.2
    },
    "source": "toms-2026",
+   "power": 300,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -598,6 +702,7 @@
     "2160": 41.3
    },
    "source": "toms-2026",
+   "power": 200,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -612,6 +717,33 @@
    }
   },
   {
+   "id": "rtx-4080-laptop",
+   "name": "GeForce RTX 4080 Laptop",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 110.2,
+    "1440": 76.9,
+    "2160": 40.8
+   },
+   "source": "notebook-estimado (GeForce RTX 4070 × 0.99)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 63.1,
+    "1440": 38.2,
+    "2160": 19.1
+   }
+  },
+  {
    "id": "rtx-5060-ti-16gb",
    "name": "GeForce RTX 5060 Ti 16GB",
    "brand": "NVIDIA",
@@ -623,6 +755,7 @@
     "2160": 40.2
    },
    "source": "toms-2026",
+   "power": 180,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -648,6 +781,7 @@
     "2160": 38.0
    },
    "source": "toms-2026",
+   "power": 245,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -673,6 +807,7 @@
     "2160": 28.1
    },
    "source": "toms-2026",
+   "power": 180,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -698,6 +833,7 @@
     "2160": 35.2
    },
    "source": "toms-2026",
+   "power": 160,
    "features": {
     "rt": true,
     "upscaler": "FSR 4",
@@ -723,6 +859,7 @@
     "2160": 26.0
    },
    "source": "toms-2026",
+   "power": 290,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -737,6 +874,33 @@
    }
   },
   {
+   "id": "rtx-5070-ti-laptop",
+   "name": "GeForce RTX 5070 Ti Laptop",
+   "brand": "NVIDIA",
+   "vram": 12,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 94.5,
+    "1440": 65.9,
+    "2160": 35.0
+   },
+   "source": "notebook-estimado (GeForce RTX 4070 × 0.85)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 54.1,
+    "1440": 32.7,
+    "2160": 16.4
+   }
+  },
+  {
    "id": "rx-9060-xt-8gb",
    "name": "Radeon RX 9060 XT 8GB",
    "brand": "AMD",
@@ -748,6 +912,7 @@
     "2160": 29.7
    },
    "source": "toms-2026",
+   "power": 150,
    "features": {
     "rt": true,
     "upscaler": "FSR 4",
@@ -773,6 +938,7 @@
     "2160": 31.3
    },
    "source": "toms-2026",
+   "power": 165,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -798,6 +964,7 @@
     "2160": 21.8
    },
    "source": "toms-2026",
+   "power": 145,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -823,6 +990,7 @@
     "2160": 23.9
    },
    "source": "toms-2026",
+   "power": 160,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -848,6 +1016,7 @@
     "2160": 26.2
    },
    "source": "toms-2026",
+   "power": 220,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -873,6 +1042,7 @@
     "2160": 29.6
    },
    "source": "toms-2026",
+   "power": 250,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -898,6 +1068,7 @@
     "2160": 25.7
    },
    "source": "toms-legado-convertido",
+   "power": 250,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -913,6 +1084,60 @@
    "rtEstimated": true
   },
   {
+   "id": "rtx-3080-ti-laptop",
+   "name": "GeForce RTX 3080 Ti Laptop",
+   "brand": "NVIDIA",
+   "vram": 16,
+   "year": 2022,
+   "laptop": true,
+   "fps": {
+    "1080": 84.7,
+    "1440": 56.7,
+    "2160": 23.0
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 Ti 8GB × 0.96)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 39.3,
+    "1440": 24.7,
+    "2160": 7.8
+   }
+  },
+  {
+   "id": "rtx-5070-laptop",
+   "name": "GeForce RTX 5070 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 81.5,
+    "1440": 54.5,
+    "2160": 22.1
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 Ti 8GB × 0.93)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 37.8,
+    "1440": 23.8,
+    "2160": 7.5
+   }
+  },
+  {
    "id": "rx-6700-xt",
    "name": "Radeon RX 6700 XT",
    "brand": "AMD",
@@ -924,6 +1149,7 @@
     "2160": 28.0
    },
    "source": "toms-2026",
+   "power": 230,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -938,6 +1164,33 @@
    }
   },
   {
+   "id": "rtx-3080-laptop",
+   "name": "GeForce RTX 3080 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2021,
+   "laptop": true,
+   "fps": {
+    "1080": 77.6,
+    "1440": 51.6,
+    "2160": 18.9
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 1.08)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 36.5,
+    "1440": 23.1,
+    "2160": 7.4
+   }
+  },
+  {
    "id": "rtx-3060-ti",
    "name": "GeForce RTX 3060 Ti",
    "brand": "NVIDIA",
@@ -949,6 +1202,7 @@
     "2160": 19.4
    },
    "source": "toms-2026",
+   "power": 200,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -974,6 +1228,7 @@
     "2160": 27.6
    },
    "source": "toms-2026",
+   "power": 190,
    "features": {
     "rt": true,
     "upscaler": "XeSS 2",
@@ -999,6 +1254,7 @@
     "2160": 21.7
    },
    "source": "toms-legado-convertido",
+   "power": 250,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1025,6 +1281,7 @@
     "2160": 25.5
    },
    "source": "toms-2026-ajustado",
+   "power": 190,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -1039,6 +1296,87 @@
    }
   },
   {
+   "id": "rtx-5060-laptop",
+   "name": "GeForce RTX 5060 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 74.2,
+    "1440": 49.4,
+    "2160": 18.1
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 1.04)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 34.9,
+    "1440": 22.1,
+    "2160": 7.1
+   }
+  },
+  {
+   "id": "rtx-4070-laptop",
+   "name": "GeForce RTX 4070 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 74.2,
+    "1440": 49.4,
+    "2160": 18.1
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 1.04)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 34.9,
+    "1440": 22.1,
+    "2160": 7.1
+   }
+  },
+  {
+   "id": "rtx-3070-ti-laptop",
+   "name": "GeForce RTX 3070 Ti Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2022,
+   "laptop": true,
+   "fps": {
+    "1080": 74.2,
+    "1440": 49.4,
+    "2160": 18.1
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 1.04)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 34.9,
+    "1440": 22.1,
+    "2160": 7.1
+   }
+  },
+  {
    "id": "rtx-4060",
    "name": "GeForce RTX 4060",
    "brand": "NVIDIA",
@@ -1050,6 +1388,7 @@
     "2160": 17.4
    },
    "source": "toms-2026",
+   "power": 115,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1075,6 +1414,7 @@
     "2160": 20.8
    },
    "source": "toms-legado-convertido",
+   "power": 225,
    "features": {
     "rt": true,
     "upscaler": "XeSS",
@@ -1101,6 +1441,7 @@
     "2160": 18.4
    },
    "source": "toms-2026",
+   "power": 165,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -1126,6 +1467,7 @@
     "2160": 17.0
    },
    "source": "toms-2026",
+   "power": 130,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1140,6 +1482,60 @@
    }
   },
   {
+   "id": "rtx-4060-laptop",
+   "name": "GeForce RTX 4060 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 67.5,
+    "1440": 44.9,
+    "2160": 16.4
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 0.94)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 31.7,
+    "1440": 20.1,
+    "2160": 6.4
+   }
+  },
+  {
+   "id": "rtx-3070-laptop",
+   "name": "GeForce RTX 3070 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2021,
+   "laptop": true,
+   "fps": {
+    "1080": 67.5,
+    "1440": 44.9,
+    "2160": 16.4
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 0.94)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 31.7,
+    "1440": 20.1,
+    "2160": 6.4
+   }
+  },
+  {
    "id": "rtx-2070-super",
    "name": "GeForce RTX 2070 Super",
    "brand": "NVIDIA",
@@ -1151,6 +1547,7 @@
     "2160": 18.1
    },
    "source": "toms-legado-convertido",
+   "power": 215,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1177,6 +1574,7 @@
     "2160": 19.6
    },
    "source": "toms-2026",
+   "power": 150,
    "features": {
     "rt": true,
     "upscaler": "XeSS 2",
@@ -1191,6 +1589,33 @@
    }
   },
   {
+   "id": "rx-7700s",
+   "name": "Radeon RX 7700S",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 65.4,
+    "1440": 43.6,
+    "2160": 15.9
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 0.92)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   },
+   "rt": {
+    "1080": 30.7,
+    "1440": 19.5,
+    "2160": 6.2
+   }
+  },
+  {
    "id": "rtx-3060-12gb",
    "name": "GeForce RTX 3060 12GB",
    "brand": "NVIDIA",
@@ -1202,12 +1627,40 @@
     "2160": 22.2
    },
    "source": "toms-2026",
+   "power": 170,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
     "upscalerGood": true,
     "fg": 2,
     "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 30.4,
+    "1440": 20.7,
+    "2160": 9.5
+   }
+  },
+  {
+   "id": "rx-7600s",
+   "name": "Radeon RX 7600S",
+   "brand": "AMD",
+   "vram": 8,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 61.5,
+    "1440": 41.9,
+    "2160": 22.2
+   },
+   "source": "notebook-estimado (GeForce RTX 3060 12GB × 1.00)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
    },
    "rt": {
     "1080": 30.4,
@@ -1227,6 +1680,7 @@
     "2160": 18.4
    },
    "source": "toms-legado-convertido",
+   "power": 225,
    "features": {
     "rt": true,
     "upscaler": "XeSS",
@@ -1242,6 +1696,60 @@
    "rtEstimated": true
   },
   {
+   "id": "rtx-4050-laptop",
+   "name": "GeForce RTX 4050 Laptop",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2023,
+   "laptop": true,
+   "fps": {
+    "1080": 60.1,
+    "1440": 40.9,
+    "2160": 21.7
+   },
+   "source": "notebook-estimado (GeForce RTX 3060 12GB × 0.98)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "DLSS Frame Generation"
+   },
+   "rt": {
+    "1080": 29.7,
+    "1440": 20.2,
+    "2160": 9.3
+   }
+  },
+  {
+   "id": "rtx-3060-laptop",
+   "name": "GeForce RTX 3060 Laptop",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2021,
+   "laptop": true,
+   "fps": {
+    "1080": 60.1,
+    "1440": 40.9,
+    "2160": 21.7
+   },
+   "source": "notebook-estimado (GeForce RTX 3060 12GB × 0.98)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 29.7,
+    "1440": 20.2,
+    "2160": 9.3
+   }
+  },
+  {
    "id": "rx-6600-xt",
    "name": "Radeon RX 6600 XT",
    "brand": "AMD",
@@ -1253,6 +1761,7 @@
     "2160": 17.3
    },
    "source": "toms-2026",
+   "power": 160,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -1278,12 +1787,40 @@
     "2160": 17.3
    },
    "source": "toms-legado-convertido",
+   "power": 225,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
     "upscalerGood": false,
     "fg": 2,
     "fgName": "FSR 3 Frame Generation"
+   }
+  },
+  {
+   "id": "rtx-5050-laptop",
+   "name": "GeForce RTX 5050 Laptop",
+   "brand": "NVIDIA",
+   "vram": 8,
+   "year": 2025,
+   "laptop": true,
+   "fps": {
+    "1080": 60.7,
+    "1440": 40.4,
+    "2160": 14.8
+   },
+   "source": "notebook-estimado (GeForce RTX 4060 × 0.85)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 4,
+    "fgName": "DLSS Multi Frame Generation"
+   },
+   "rt": {
+    "1080": 28.5,
+    "1440": 18.1,
+    "2160": 5.8
    }
   },
   {
@@ -1298,6 +1835,7 @@
     "2160": 16.1
    },
    "source": "toms-legado-convertido",
+   "power": 175,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1324,6 +1862,7 @@
     "2160": 17.4
    },
    "source": "toms-legado-convertido",
+   "power": 250,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1344,6 +1883,7 @@
     "2160": 19.0
    },
    "source": "toms-2026",
+   "power": 180,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -1369,6 +1909,7 @@
     "2160": 15.0
    },
    "source": "toms-legado-convertido",
+   "power": 175,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1395,6 +1936,7 @@
     "2160": 14.5
    },
    "source": "toms-legado-convertido",
+   "power": 180,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1415,6 +1957,7 @@
     "2160": 14.5
    },
    "source": "toms-2026-ajustado",
+   "power": 132,
    "features": {
     "rt": true,
     "upscaler": "FSR 3",
@@ -1440,6 +1983,7 @@
     "2160": 11.1
    },
    "source": "toms-legado-convertido",
+   "power": 150,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1460,6 +2004,7 @@
     "2160": 13.9
    },
    "source": "toms-legado-convertido",
+   "power": 295,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1480,6 +2025,7 @@
     "2160": 10.6
    },
    "source": "toms-legado-convertido",
+   "power": 160,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1506,6 +2052,7 @@
     "2160": 12.2
    },
    "source": "toms-legado-convertido",
+   "power": 180,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1526,6 +2073,7 @@
     "2160": 12.6
    },
    "source": "toms-2026",
+   "power": 130,
    "features": {
     "rt": true,
     "upscaler": "DLSS 4",
@@ -1551,6 +2099,7 @@
     "2160": 11.8
    },
    "source": "toms-legado-convertido",
+   "power": 180,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1571,6 +2120,7 @@
     "2160": 11.5
    },
    "source": "toms-legado-convertido",
+   "power": 210,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1591,6 +2141,7 @@
     "2160": 8.8
    },
    "source": "toms-legado-convertido",
+   "power": 125,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1611,6 +2162,7 @@
     "2160": 8.8
    },
    "source": "toms-legado-convertido",
+   "power": 120,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1618,6 +2170,34 @@
     "fg": 2,
     "fgName": "FSR 3 Frame Generation"
    }
+  },
+  {
+   "id": "rtx-2060-laptop",
+   "name": "GeForce RTX 2060 Laptop",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "laptop": true,
+   "fps": {
+    "1080": 40.0,
+    "1440": 25.4,
+    "2160": 8.8
+   },
+   "source": "notebook-estimado (GeForce GTX 1660 Super × 1.00)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 16.0,
+    "1440": 10.2,
+    "2160": 3.5
+   },
+   "rtEstimated": true
   },
   {
    "id": "gtx-1070",
@@ -1631,6 +2211,29 @@
     "2160": 10.3
    },
    "source": "toms-legado-convertido",
+   "power": 150,
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
+  },
+  {
+   "id": "gtx-1660-ti-laptop",
+   "name": "GeForce GTX 1660 Ti Laptop",
+   "brand": "NVIDIA",
+   "vram": 6,
+   "year": 2019,
+   "laptop": true,
+   "fps": {
+    "1080": 36.7,
+    "1440": 23.3,
+    "2160": 8.1
+   },
+   "source": "notebook-estimado (GeForce GTX 1660 Super × 0.92)",
+   "power": 100,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1651,6 +2254,7 @@
     "2160": 8.0
    },
    "source": "toms-legado-convertido",
+   "power": 120,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1671,6 +2275,7 @@
     "2160": 9.0
    },
    "source": "toms-legado-convertido",
+   "power": 225,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1691,6 +2296,7 @@
     "2160": 8.8
    },
    "source": "toms-legado-convertido",
+   "power": 130,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1698,6 +2304,34 @@
     "fg": 2,
     "fgName": "FSR 3 Frame Generation"
    }
+  },
+  {
+   "id": "rtx-3050-laptop",
+   "name": "GeForce RTX 3050 Laptop",
+   "brand": "NVIDIA",
+   "vram": 4,
+   "year": 2021,
+   "laptop": true,
+   "fps": {
+    "1080": 33.3,
+    "1440": 21.2,
+    "2160": 7.3
+   },
+   "source": "notebook-estimado (GeForce GTX 1660 Super × 0.83)",
+   "power": 100,
+   "features": {
+    "rt": true,
+    "upscaler": "DLSS 4",
+    "upscalerGood": true,
+    "fg": 2,
+    "fgName": "FSR Frame Generation (via FSR 3)"
+   },
+   "rt": {
+    "1080": 13.3,
+    "1440": 8.5,
+    "2160": 2.9
+   },
+   "rtEstimated": true
   },
   {
    "id": "rx-580-8gb",
@@ -1711,6 +2345,7 @@
     "2160": 8.1
    },
    "source": "toms-legado-convertido",
+   "power": 185,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1731,6 +2366,7 @@
     "2160": 6.1
    },
    "source": "toms-legado-convertido",
+   "power": 120,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1751,6 +2387,7 @@
     "2160": 3.9
    },
    "source": "toms-legado-convertido",
+   "power": 100,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1771,6 +2408,7 @@
     "2160": 3.8
    },
    "source": "toms-legado-convertido",
+   "power": 75,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1791,6 +2429,7 @@
     "2160": 3.7
    },
    "source": "toms-legado-convertido",
+   "power": 150,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1811,6 +2450,7 @@
     "2160": 5.1
    },
    "source": "toms-legado-convertido",
+   "power": 75,
    "features": {
     "rt": true,
     "upscaler": "XeSS",
@@ -1826,6 +2466,28 @@
    "rtEstimated": true
   },
   {
+   "id": "gtx-1650-laptop",
+   "name": "GeForce GTX 1650 Laptop",
+   "brand": "NVIDIA",
+   "vram": 4,
+   "year": 2019,
+   "laptop": true,
+   "fps": {
+    "1080": 23.3,
+    "1440": 14.6,
+    "2160": 3.6
+   },
+   "source": "notebook-estimado (GeForce GTX 1650 × 0.95)",
+   "power": 100,
+   "features": {
+    "rt": false,
+    "upscaler": "FSR 3",
+    "upscalerGood": false,
+    "fg": 2,
+    "fgName": "FSR 3 Frame Generation"
+   }
+  },
+  {
    "id": "rx-6500-xt",
    "name": "Radeon RX 6500 XT",
    "brand": "AMD",
@@ -1837,6 +2499,7 @@
     "2160": 3.4
    },
    "source": "toms-legado-convertido",
+   "power": 107,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1857,6 +2520,7 @@
     "2160": 3.2
    },
    "source": "toms-legado-convertido",
+   "power": 53,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
@@ -1877,6 +2541,7 @@
     "2160": 2.6
    },
    "source": "toms-legado-convertido",
+   "power": 75,
    "features": {
     "rt": false,
     "upscaler": "FSR 3",
